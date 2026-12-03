@@ -1,0 +1,126 @@
+# Project Status Dashboard
+
+| Field | Value |
+|---|---|
+| Document ID | DD-STATUS |
+| Project | Dhara-Drishti |
+| Version | 1.0 |
+| Status | Living draft |
+| Purpose | Distinguish confirmed scope, documentation progress, technical work, and unresolved blockers |
+| Last updated | 2026-12-04 |
+
+## 1. Project summary
+
+Dhara-Drishti is a documentation-led research project for D3 — Budgeted Land Subsidence Mapping Pipeline. The work is planned around a CPU-first, single-city pilot with LOS deformation as the initial output. The workspace currently contains project documentation only; there is no implemented processing pipeline or scientific experiment represented here.
+
+## 2. Current phase and overall status
+
+| Area | Status | Evidence / next action |
+|---|---|---|
+| Project direction | CONFIRMED | D3 contribution and baseline-first framing in [DOC01_PROJECT_DEFINITION.md](DOC01_PROJECT_DEFINITION.md) |
+| Single-city pilot sequence | CONFIRMED | Pilot city/AOI/period remain TBD; see [DOC04_IMPLEMENTATION_PLAN.md](DOC04_IMPLEMENTATION_PLAN.md) |
+| Candidate cities | CONFIRMED as candidates | Delhi NCR, Kolkata, Ahmedabad; no city selected |
+| LOS-first output | CONFIRMED | Vertical estimate optional and conditional on suitable data/geometry |
+| CPU-first constraint | CONFIRMED | Baseline feasibility on available hardware remains TO VERIFY |
+| Documentation suite | DOCUMENTED | Twelve Markdown files define the proposed project; not evidence of technical implementation |
+| Software / dataset | OPEN | Candidates researched; no toolchain or city-specific acquisition selected |
+| Team assignments | ASSIGNED | Yash Mishra=A (A1/A2); Sohan=B (B1/B2); Saksham=C (C1/C2); Shivani=D (D1/D2); see [TEAM_AND_TASKS.md](TEAM_AND_TASKS.md) |
+| Experiments | NOT STARTED | No baseline, profile, optimization, or validation results recorded |
+
+**Current project phase:** P0 — project specification and data-feasibility planning. The document set is in place; the technical development environment, pilot selection, and processing work are not complete.
+
+## 3. Confirmed decisions
+
+- Primary direction: **D3 — Budgeted Land Subsidence Mapping Pipeline**.
+- Contribution: an India-specific study of computational cost, deformation-map quality, and cross-city transferability.
+- First milestone: one city, one fixed area, one defined observation period.
+- Candidate-city set: Delhi NCR, Kolkata, Ahmedabad; the two non-pilot cities are conditional.
+- Initial displacement output: LOS; no assumption that LOS directly represents vertical displacement.
+- Quality gate and computational-efficiency definition must be established before optimization experiments; numeric thresholds remain **TO BE DEFINED BEFORE EXPERIMENTS**.
+- Report baseline agreement separately from independent-reference agreement, coverage, uncertainty/reliability, and computational cost.
+- D1 is investigated if baseline feasibility fails after scope narrowing; D2 is considered only if profiling identifies phase linking as a significant bottleneck.
+- Expected compute model is laptop-first and CPU-first, with no dedicated GPU requirement; cloud is optional and justified only by profiling.
+- NISAR is optional; Sentinel-1/InSAR is a candidate approach, not an official requirement.
+- Team tracks are assigned: Yash Mishra=A (A1/A2), Sohan=B (B1/B2), Saksham=C (C1/C2), and Shivani=D (D1/D2); task owners are listed in [TEAM_AND_TASKS.md](TEAM_AND_TASKS.md).
+
+## 4. Completed work
+
+| Item | Status | Evidence boundary |
+|---|---|---|
+| Twelve-file documentation specification | DOCUMENTED | Files exist in this workspace; the documents define proposed work, not working code |
+| Reference/source research snapshot | DOCUMENTED | [DATA_AND_RESEARCH.md](DATA_AND_RESEARCH.md) cites official mission/tool sources and published city studies; no catalogue query for a selected AOI is claimed |
+| Module and phase plans | PROPOSED | Architecture and test plans are not implemented modules or executed tests |
+
+## 5. In progress
+
+No technical implementation task is recorded as in progress. The next actionable project activity is candidate data/reference feasibility research under Yash Mishra's A1 track; all task statuses remain OPEN until work and evidence are recorded.
+
+## 6. Pending work
+
+| Work item | Status | Depends on |
+|---|---|---|
+| Candidate mission/product queries for the three cities | OPEN | AOI/date search strategy |
+| Independent reference availability and comparability | OPEN | Candidate city and observation period |
+| Pilot city, fixed area, and observation period | TBD | Data and reference evidence |
+| Dataset/product and access route | TO VERIFY | Catalog queries, licensing and access checks |
+| Processing software and settings | TBD | Product suitability and CPU feasibility spike |
+| Baseline and LOS output | NOT STARTED | Frozen pilot inputs and selected processor |
+| Per-stage profile | NOT STARTED | Baseline run |
+| Quality gate / efficiency definition | TO BE DEFINED BEFORE EXPERIMENTS | Baseline context and team review |
+| Optimization parameters/experiments | NOT STARTED | Profiling and frozen gate |
+| Independent validation results | NOT STARTED | Suitable reference availability |
+| Post-pilot D3/D1/D2/expansion decision | PENDING | Pilot evaluation |
+| Individual team track assignments | ASSIGNED | Task execution remains OPEN until evidence and outputs are recorded |
+
+## 7. Blockers and risks
+
+No external blocker is recorded as confirmed. The following open decisions can block the next phase if unresolved:
+
+| Issue | Type | Impact if unresolved | Current treatment |
+|---|---|---|---|
+| No city-specific acquisition inventory | Evidence gap | Cannot select a pilot or estimate data volume | Query official catalogues after AOI/period screening |
+| Independent references not secured | Evidence gap | Independent accuracy comparison may be unavailable | Search GNSS/geodetic and published sources; report limits |
+| CPU baseline feasibility unknown | Feasibility risk | Need to narrow area/period or consider D1 | Run a small measurement spike only after data is verified |
+| Toolchain unselected | Design decision | Baseline cannot be reproduced | Compare candidates and record selection rationale |
+| Track tasks may exceed available team time | Coordination risk | Tasks may stall or require scope reduction | Track owners report capacity and blockers; use the pilot gates to narrow scope |
+
+Risks are further detailed in [DOC04_IMPLEMENTATION_PLAN.md](DOC04_IMPLEMENTATION_PLAN.md); risk owners remain TBD.
+
+## 8. Next milestones
+
+1. Yash Mishra (A1) performs city-wise data and reference feasibility checks.
+2. Yash Mishra (A2) recommends and freezes one pilot configuration if evidence supports it.
+3. Sohan (B1/B2) selects a workflow, validates inputs, and establishes the conventional baseline.
+4. Saksham (C1) profiles all stages; Shivani (D1) freezes evaluation definitions before optimization.
+5. Saksham (C2) runs controlled experiments; Shivani (D2) evaluates results and records the post-pilot decision.
+
+No calendar deadline is recorded because none is confirmed.
+
+## 9. Decision and experiment status
+
+| Decision / experiment | Status |
+|---|---|
+| D3 primary direction and pilot-first scope | Confirmed |
+| Pilot city, AOI, period, observation geometry | Open / TBD |
+| Satellite data product and processing software | Candidate research only |
+| Gate and efficiency definition | Process confirmed; values/method details to be defined before experiments |
+| Baseline run | None recorded |
+| Optimization run | None recorded |
+| Independent-reference comparison | None recorded |
+| Cross-city expansion | Conditional; no approval or result recorded |
+| Team task assignments | Assigned by member and subtrack; implementation tasks remain OPEN |
+
+## 10. Recent updates and change history
+
+| Date | Update |
+|---|---|
+| 2026-12-04 | Re-engineered the documentation suite as a connected specification and assigned four person-owned tracks with subtracks and task mapping. No technical implementation or experiment was performed. |
+
+Keep this history factual. Do not add an entry for work that was only planned or discussed.
+
+## 11. Related documents
+
+- [README](../README.md) for entry-point summary
+- [Definition](DOC01_PROJECT_DEFINITION.md), [architecture](DOC02_SYSTEM_ARCHITECTURE.md), and [modules](DOC03_MODULE_BREAKDOWN.md)
+- [Implementation phases](DOC04_IMPLEMENTATION_PLAN.md) and [evaluation method](EVALUATION_PROTOCOL.md)
+- [Data evidence](DATA_AND_RESEARCH.md), [task catalogue](TEAM_AND_TASKS.md), and [decision log](DECISION_LOG.md)
