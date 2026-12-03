@@ -24,7 +24,7 @@ Dhara-Drishti is a documentation-led research project for D3 — Budgeted Land S
 | CPU-first constraint | CONFIRMED | Baseline feasibility on available hardware remains TO VERIFY |
 | Documentation suite | DOCUMENTED | Twelve Markdown files define the proposed project; not evidence of technical implementation |
 | Software / dataset | OPEN | Candidates researched; no toolchain or city-specific acquisition selected |
-| Team assignments | ASSIGNED | Yash Mishra=A (A1/A2); Sohan=B (B1/B2); Saksham=C (C1/C2); Shivani=D (D1/D2); see [TEAM_AND_TASKS.md](TEAM_AND_TASKS.md) |
+| Team responsibilities | UNASSIGNED | All individual responsibilities, workstream/module/task owners, and reviewers remain TBD; see [TEAM_AND_TASKS.md](TEAM_AND_TASKS.md) |
 | Experiments | NOT STARTED | No baseline, profile, optimization, or validation results recorded |
 
 **Current project phase:** P0 — project specification and data-feasibility planning. The document set is in place; the technical development environment, pilot selection, and processing work are not complete.
@@ -41,7 +41,7 @@ Dhara-Drishti is a documentation-led research project for D3 — Budgeted Land S
 - D1 is investigated if baseline feasibility fails after scope narrowing; D2 is considered only if profiling identifies phase linking as a significant bottleneck.
 - Expected compute model is laptop-first and CPU-first, with no dedicated GPU requirement; cloud is optional and justified only by profiling.
 - NISAR is optional; Sentinel-1/InSAR is a candidate approach, not an official requirement.
-- Team tracks are assigned: Yash Mishra=A (A1/A2), Sohan=B (B1/B2), Saksham=C (C1/C2), and Shivani=D (D1/D2); task owners are listed in [TEAM_AND_TASKS.md](TEAM_AND_TASKS.md).
+- Yash Mishra, Sohan, Saksham, and Shivani are confirmed members; individual responsibilities, workstream assignments, module owners, task owners, and reviewers remain **TBD**.
 
 ## 4. Completed work
 
@@ -53,7 +53,7 @@ Dhara-Drishti is a documentation-led research project for D3 — Budgeted Land S
 
 ## 5. In progress
 
-No technical implementation task is recorded as in progress. The next actionable project activity is candidate data/reference feasibility research under Yash Mishra's A1 track; all task statuses remain OPEN until work and evidence are recorded.
+No technical implementation task is recorded as in progress. The next actionable project activity is candidate data/reference feasibility research; its owner remains TBD. All task statuses remain OPEN until work and evidence are recorded.
 
 ## 6. Pending work
 
@@ -70,7 +70,7 @@ No technical implementation task is recorded as in progress. The next actionable
 | Optimization parameters/experiments | NOT STARTED | Profiling and frozen gate |
 | Independent validation results | NOT STARTED | Suitable reference availability |
 | Post-pilot D3/D1/D2/expansion decision | PENDING | Pilot evaluation |
-| Individual team track assignments | ASSIGNED | Task execution remains OPEN until evidence and outputs are recorded |
+| Individual responsibilities and task/reviewer ownership | UNASSIGNED / TBD | Requires an explicit team decision; no assignments are implied by the proposed task catalogue |
 
 ## 7. Blockers and risks
 
@@ -82,17 +82,17 @@ No external blocker is recorded as confirmed. The following open decisions can b
 | Independent references not secured | Evidence gap | Independent accuracy comparison may be unavailable | Search GNSS/geodetic and published sources; report limits |
 | CPU baseline feasibility unknown | Feasibility risk | Need to narrow area/period or consider D1 | Run a small measurement spike only after data is verified |
 | Toolchain unselected | Design decision | Baseline cannot be reproduced | Compare candidates and record selection rationale |
-| Track tasks may exceed available team time | Coordination risk | Tasks may stall or require scope reduction | Track owners report capacity and blockers; use the pilot gates to narrow scope |
+| Team capacity may be insufficient for the proposed task scope | Coordination risk | Tasks may stall or require scope reduction | Individual ownership and capacity are TBD; use the pilot gates to narrow scope |
 
 Risks are further detailed in [DOC04_IMPLEMENTATION_PLAN.md](DOC04_IMPLEMENTATION_PLAN.md); risk owners remain TBD.
 
 ## 8. Next milestones
 
-1. Yash Mishra (A1) performs city-wise data and reference feasibility checks.
-2. Yash Mishra (A2) recommends and freezes one pilot configuration if evidence supports it.
-3. Sohan (B1/B2) selects a workflow, validates inputs, and establishes the conventional baseline.
-4. Saksham (C1) profiles all stages; Shivani (D1) freezes evaluation definitions before optimization.
-5. Saksham (C2) runs controlled experiments; Shivani (D2) evaluates results and records the post-pilot decision.
+1. Perform city-wise data and reference feasibility checks; owner TBD.
+2. Recommend and freeze one pilot configuration only if evidence supports it; owner TBD.
+3. Select a workflow, validate inputs, and establish the conventional baseline; owner TBD.
+4. Profile all stages and freeze evaluation definitions before optimization; owners TBD.
+5. Run controlled experiments, evaluate results, and record the post-pilot decision; owners TBD.
 
 No calendar deadline is recorded because none is confirmed.
 
@@ -108,13 +108,13 @@ No calendar deadline is recorded because none is confirmed.
 | Optimization run | None recorded |
 | Independent-reference comparison | None recorded |
 | Cross-city expansion | Conditional; no approval or result recorded |
-| Team task assignments | Assigned by member and subtrack; implementation tasks remain OPEN |
+| Team responsibilities and task assignments | Unassigned; individual owners and reviewers remain TBD |
 
 ## 10. Recent updates and change history
 
 | Date | Update |
 |---|---|
-| 2026-12-04 | Re-engineered the documentation suite as a connected specification and assigned four person-owned tracks with subtracks and task mapping. No technical implementation or experiment was performed. |
+| 2026-12-04 | Documentation suite records the project scope, proposed workstreams, detailed tasks, and dependencies; individual responsibilities remain unassigned. No technical implementation or experiment was performed. |
 
 Keep this history factual. Do not add an entry for work that was only planned or discussed.
 

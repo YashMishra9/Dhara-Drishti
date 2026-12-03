@@ -1,6 +1,6 @@
 # Dhara-Drishti
 
-### Measure the map. Measure the cost.
+## Measure the map. Measure the cost.
 
 **Dhara-Drishti** is a proposed, CPU-first research and engineering project for land-subsidence mapping in Indian cities. It will establish a conventional, reproducible single-city InSAR baseline, measure where its computational cost arises, and test whether a small number of controlled processing changes can reduce that cost without unacceptable changes to deformation-map quality, valid coverage, or uncertainty.
 
@@ -9,6 +9,15 @@ The project is scoped around **EYICPS#50 — Land Subsidence Mapping**. The offi
 > **Official challenge statement:** “Land subsidence is understudied in India and satellite image processing for it is computationally intensive, though potential remains high with new programmes such as NISAR.”
 >
 > **Engineering opportunity:** “Create land subsidence maps for Indian cities with a scalable, computationally cheap model.”
+
+## Quick navigation
+
+- [Project vision and objectives](#project-vision-and-objectives)
+- [Pilot workflow](#proposed-solution-and-research-workflow)
+- [System architecture](#high-level-system-architecture)
+- [Technical principles and deliverables](#technical-principles)
+- [Documentation index](#documentation-index)
+- [Team and current status](#team)
 
 ## Executive summary
 
@@ -32,12 +41,12 @@ The pilot objectives are to:
 
 1. Verify candidate observations and reference-data feasibility before choosing a study site.
 2. Freeze one pilot city's area and observation period.
-3. establish and document a conventional baseline workflow.
+3. Establish and document a conventional baseline workflow.
 4. Produce baseline LOS deformation outputs with available validity, quality, uncertainty, and provenance information.
 5. Measure runtime and available resource use for each processing stage.
 6. Define the evaluation gate and computational-efficiency definition before optimization experiments.
 7. Test one or two profiling-motivated parameters under controlled conditions.
-8. report cost changes together with baseline agreement, independent-reference agreement where possible, valid coverage, uncertainty/reliability, limitations, and failures.
+8. Report cost changes together with baseline agreement, independent-reference agreement where possible, valid coverage, uncertainty/reliability, limitations, and failures.
 9. Decide from pilot evidence whether conditional expansion is feasible.
 
 ## Proposed solution and research workflow
@@ -55,13 +64,14 @@ flowchart LR
     E --> H["Freeze quality gate and efficiency definition"]
     G --> I["Select one or two parameters"]
     H --> I
-    I --> J["Controlled optimization runs"]
+    I --> J["Run controlled optimization experiments"]
     J --> K["Evaluate cost, agreement, coverage, uncertainty"]
     K --> L{"Post-pilot decision"}
-    L -->|"Feasible baseline and gate-passing saving"| M["Continue D3; consider transfer"]
+    L -->|"Baseline feasible and an optimization passes the gate"| M["Continue D3; consider transfer"]
     L -->|"Baseline infeasible"| N["Narrow scope; investigate D1"]
-    L -->|"Phase linking is a measured bottleneck"| O["Consider D2"]
-    M --> P["Conditional studies in remaining cities"]
+    G --> O{"Phase linking is a significant bottleneck?"}
+    O -->|"Yes"| P["Consider D2"]
+    M --> Q["Conditional studies in remaining cities"]
 ```
 
 The final three branches are conditional. D1 is investigated if baseline feasibility fails; D2 is considered only when profiling identifies phase linking as a significant bottleneck. Delhi NCR, Kolkata, and Ahmedabad are candidate cities, not guaranteed completed deliverables.
@@ -70,22 +80,24 @@ The final three branches are conditional. D1 is investigated if baseline feasibi
 
 ```mermaid
 flowchart TB
-    subgraph External["External evidence and data (availability to verify)"]
+    subgraph EXT["External evidence and data"]
         SAR["SAR observations and metadata"]
         REF["Independent geodetic references"]
         PUB["Published deformation products"]
-        DEM["Terrain / ancillary context"]
+        DEM["Terrain and ancillary context"]
     end
-    subgraph DD["Dhara-Drishti proposed workflow"]
+    subgraph PIPE["Dhara-Drishti proposed workflow"]
         INV["Study configuration and provenance"]
         PRE["Input checks and preparation"]
         BASE["Conventional baseline processing"]
         PROF["Stage profiling and run records"]
         EXP["Controlled experiment runner"]
         EVAL["Evaluation and quality gate"]
-        OUT["LOS map products, metrics, and report"]
+        OUT["LOS maps, metrics, and report"]
     end
-    SAR --> INV --> PRE --> BASE
+    SAR --> INV
+    INV --> PRE
+    PRE --> BASE
     PRE --> PROF
     BASE --> PROF
     BASE --> EXP
@@ -162,7 +174,7 @@ The future software package layout is explicitly proposed in [DOC03_MODULE_BREAK
 | [Implementation plan](docs/DOC04_IMPLEMENTATION_PLAN.md) | Eight-phase roadmap, dependencies, phase gates, deliverables, risks, and definitions of done |
 | [Data and research](docs/DATA_AND_RESEARCH.md) | Evidence-based mission, product, software, city, and validation-source research with references |
 | [Evaluation protocol](docs/EVALUATION_PROTOCOL.md) | Reproducible baseline/optimization comparison, metrics, quality gate, and result templates |
-| [Team and tasks](docs/TEAM_AND_TASKS.md) | Person-owned A-D tracks, subtracks, assigned tasks, dependencies, and collaboration rules |
+| [Team and tasks](docs/TEAM_AND_TASKS.md) | Proposed unassigned workstreams, detailed tasks, dependencies, and collaboration rules |
 | [Project status](docs/PROJECT_STATUS.md) | Living dashboard that separates documentation completion from technical implementation |
 | [Decision log](docs/DECISION_LOG.md) | Confirmed decisions and open decisions with evidence needed to resolve them |
 | [Contributing](CONTRIBUTING.md) | Lightweight future collaboration, review, data, and experiment practices |
@@ -170,7 +182,7 @@ The future software package layout is explicitly proposed in [DOC03_MODULE_BREAK
 
 ## Team
 
-The four members have assigned parent tracks and subtracks: **Yash Mishra—A (A1/A2), Sohan—B (B1/B2), Saksham—C (C1/C2), and Shivani—D (D1/D2)**. Task-level ownership and deliverables are listed in [TEAM_AND_TASKS.md](docs/TEAM_AND_TASKS.md).
+The confirmed members are **Yash Mishra, Sohan, Saksham, and Shivani**. Individual responsibilities, workstream assignments, module owners, task owners, and reviewers are **TBD**; see [TEAM_AND_TASKS.md](docs/TEAM_AND_TASKS.md).
 
 ## Current status and future scope
 

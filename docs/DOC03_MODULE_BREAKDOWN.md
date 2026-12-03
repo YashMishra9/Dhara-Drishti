@@ -11,7 +11,7 @@
 
 ## 1. Purpose and design principles
 
-This document proposes a software package structure for a future implementation of the architecture in [DOC02_SYSTEM_ARCHITECTURE.md](DOC02_SYSTEM_ARCHITECTURE.md). It is not a description of existing code. The workspace presently contains documentation only; language, dependencies, file formats, APIs, and schema are **TBD**. Proposed module owners are assigned in [TEAM_AND_TASKS.md](TEAM_AND_TASKS.md).
+This document proposes a software package structure for a future implementation of the architecture in [DOC02_SYSTEM_ARCHITECTURE.md](DOC02_SYSTEM_ARCHITECTURE.md). It is not a description of existing code. The workspace presently contains documentation only; language, dependencies, file formats, APIs, and schema are **TBD**. Module owners, task owners, and reviewers are unassigned and remain **TBD** in [TEAM_AND_TASKS.md](TEAM_AND_TASKS.md).
 
 Design principles:
 
@@ -22,7 +22,7 @@ Design principles:
 5. Keep failure status and partial artifacts explicit.
 6. Avoid one-file-per-algorithm over-fragmentation; group operations that share data contracts and invariants.
 7. Prefer CPU-first, local execution until measured needs justify additional infrastructure.
-8. Module boundaries are proposals; assigned module leads are listed in [TEAM_AND_TASKS.md](TEAM_AND_TASKS.md). Reviewers and ownership of unlisted work remain **TBD**.
+8. Module boundaries are proposals; no module leads or individual responsibilities are assigned. All owners and reviewers remain **TBD** in [TEAM_AND_TASKS.md](TEAM_AND_TASKS.md).
 
 ## 2. Proposed package layout
 
@@ -102,7 +102,7 @@ All interfaces and error names below are illustrative. No API, file schema, clas
 | 14. Unit tests | Valid/invalid configs, deterministic config hash, UTC parsing, unit labels, redaction of secrets. |
 | 15. Integration tests | A test run writes one manifest and stage log tied to the same run/config ID. |
 | 16. Performance considerations | Lightweight; avoid repeated full-config parsing inside pixel loops; logs must not serialize raster arrays. |
-| 17. Architecture components | ARC-01 Study configuration; ARC-08 Run workspace/observability. |
+| 17. Architecture components | ARC-01 Study configuration; ARC-09 Run workspace/observability. |
 
 ### M01 — Data-source adapters, acquisition metadata, and ingestion
 
@@ -124,7 +124,7 @@ All interfaces and error names below are illustrative. No API, file schema, clas
 | 14. Unit tests | Synthetic catalogue records, malformed metadata, no-result response, checksum mismatch. |
 | 15. Integration tests | Small redistributable/test product or recorded metadata fixture; live access tests are optional and not required for every CI run. |
 | 16. Performance considerations | Network transfer and catalogue latency are logged separately from processor runtime; large downloads are streamed and never loaded wholly into memory without need. |
-| 17. Architecture components | ARC-02 Inventory and validation; ARC-08 Run workspace. |
+| 17. Architecture components | ARC-02 Inventory and validation; ARC-09 Run workspace. |
 
 ### M02 — Input validation and preprocessing orchestration
 
@@ -168,7 +168,7 @@ All interfaces and error names below are illustrative. No API, file schema, clas
 | 14. Unit tests | Config translation, stage-status mapping, output-manifest validation, deterministic pair-list generation. |
 | 15. Integration tests | Small public/synthetic fixture through a processor workflow; compare product metadata and expected stage outputs, not fabricated city findings. |
 | 16. Performance considerations | Stage-by-stage timing, peak memory and scratch storage; avoid hidden parallelism that makes resource accounting ambiguous. |
-| 17. Architecture components | ARC-03 Preparation/conventional baseline; ARC-05 Profiling/experiments. |
+| 17. Architecture components | ARC-03 Preparation/conventional baseline. |
 
 ### M04 — Time-series analysis, corrections, LOS estimation, and map generation
 
@@ -212,7 +212,7 @@ All interfaces and error names below are illustrative. No API, file schema, clas
 | 14. Unit tests | Timer/status behavior, metric missingness, diff detection, manifest validation. |
 | 15. Integration tests | Baseline/experiment harness records each processing stage and links output artifact IDs. |
 | 16. Performance considerations | Monitoring overhead is measured or bounded; sampling does not dominate short stages; include monitoring method in provenance. |
-| 17. Architecture components | ARC-05 Profiler/experiment manager; ARC-08 Run workspace. |
+| 17. Architecture components | ARC-05 Stage profiler; ARC-06 Experiment manager; ARC-09 Run workspace. |
 
 ### M06 — Evaluation and independent validation
 
@@ -234,7 +234,7 @@ All interfaces and error names below are illustrative. No API, file schema, clas
 | 14. Unit tests | Metric edge cases, empty masks, units, denominators, unavailable references, gate-state logic. |
 | 15. Integration tests | Recompute report tables from controlled fixtures and manifests; compare a known synthetic case without presenting it as city evidence. |
 | 16. Performance considerations | Avoid loading all rasters when windowed evaluation suffices; record evaluation compute separately if non-negligible. |
-| 17. Architecture components | ARC-06 Evaluation and gate. |
+| 17. Architecture components | ARC-07 Evaluation and gate. |
 
 ### M07 — Product packaging and research reporting
 
@@ -256,7 +256,7 @@ All interfaces and error names below are illustrative. No API, file schema, clas
 | 14. Unit tests | Metadata serialization, unit labels, status/caveat rendering, broken report inputs. |
 | 15. Integration tests | Build a report from a fixture run and verify every reported value links to the source artifact/metric table. |
 | 16. Performance considerations | Avoid duplicating large rasters in report generation; generate overviews/tiles only if justified and counted. |
-| 17. Architecture components | ARC-07 Product packaging; ARC-08 Run workspace/observability. |
+| 17. Architecture components | ARC-08 Product packaging; ARC-09 Run workspace/observability. |
 
 ## 5. Proposed interface examples
 
@@ -322,16 +322,31 @@ Tests requiring large products, credentials, or external access must be explicit
 
 ## 8. Module traceability
 
-| Architecture component | Module(s) | Inputs | Outputs | Proposed tests |
+The `ARC-*` identifiers refer to unique logical components in [DOC02_SYSTEM_ARCHITECTURE.md](DOC02_SYSTEM_ARCHITECTURE.md). The `ART-*` identifiers below are proposed artifact classes, not existing files or schemas.
+
+| Artifact ID | Proposed artifact | Minimum traceability fields |
+|---|---|---|
+| ART-01 | Study and run configuration manifest | Study/run ID, city candidate, AOI/CRS, period, geometry, effective settings, version/hash |
+| ART-02 | Candidate and validated input inventory | Provider/product IDs, dates, footprints, access/license state, exclusions and reasons |
+| ART-03 | Baseline processing package | Parent run ID, processor/version/settings, stage outputs, status and provenance |
+| ART-04 | LOS map package | Raster/grid, units/sign, LOS geometry, period/reference, validity/quality support, uncertainty availability |
+| ART-05 | Stage profile | Stage boundaries, wall time, available resources, hardware/OS, unavailable metrics |
+| ART-06 | Controlled experiment manifest | Baseline ID, declared parameter changes, input/config identity, run conditions, deviations/failures |
+| ART-07 | Evaluation bundle | Frozen protocol/gate version, comparison masks, metrics, reference comparability, decision outcome |
+| ART-08 | Final product/report bundle | Product IDs, maps/tables, limitations, source links, licenses and lineage |
+| ART-09 | Run registry and logs | Run/stage IDs, timestamps, status, failure details and artifact references |
+
+| Architecture component | Module(s) | Input artifacts | Output artifacts | Proposed tests |
 |---|---|---|---|---|
-| ARC-01 Study configuration | M00 | Candidate scope and parameters | Validated study/run config | Config and provenance unit tests |
-| ARC-02 Inventory/validation | M01, M02 | Catalogue products and metadata | Inventory, validated inputs, exclusions | Adapter fixtures, spatial/temporal compatibility tests |
-| ARC-03 Baseline processing | M02, M03 | Frozen inputs, processor settings | Interferometric intermediates and stage records | Small end-to-end baseline fixture |
-| ARC-04 LOS product | M04 | Interferometric/time-series products | LOS raster, validity, quality/uncertainty metadata | Geometry, units, and mask alignment tests |
-| ARC-05 Profiling/experiments | M05 | Baseline and controlled runs | Cost/resource and experiment records | Diff and measurement integrity tests |
-| ARC-06 Evaluation | M06 | Maps, references, metrics, frozen gate | Evaluation table and gate outcome | Metric, comparability, and gate tests |
-| ARC-07 Product packaging | M07 | Maps and evaluation | Maps, manifest, and report | Report provenance and metadata checks |
-| ARC-08 Workspace/observability | M00, M05, M07 | Run events and artifacts | Run registry, logs, artifact links | Integrity and lifecycle tests |
+| ARC-01 Study configuration | M00 | Candidate scope, ART-02 | ART-01 | Config validation, canonical hash and provenance tests |
+| ARC-02 Inventory and validation | M01, M02 | Catalogue records, ART-01 | ART-02 | Adapter fixtures, access/exclusion and spatial/temporal compatibility tests |
+| ARC-03 Preparation and conventional baseline | M02, M03 | ART-01, ART-02 | ART-03 | Small end-to-end baseline fixture and manifest linkage |
+| ARC-04 LOS product | M04 | ART-03 | ART-04 | Geometry, units, LOS metadata and mask-alignment tests |
+| ARC-05 Stage profiler | M05 | ART-03, ART-04, run events | ART-05 | Measurement-boundary, missing-metric and resource-record tests |
+| ARC-06 Experiment manager | M05 | ART-01, ART-03, ART-05 | ART-06 | Declared-diff, frozen-baseline and run-lineage tests |
+| ARC-07 Evaluation | M06 | ART-04, ART-05, ART-06, suitable references | ART-07 | Metric, comparability, common-support and gate tests |
+| ARC-08 Product packaging | M07 | ART-04, ART-07, ART-09 | ART-08 | Report provenance, license and metadata checks |
+| ARC-09 Workspace and observability | M00, M05, M07 | Run events and artifacts | ART-09 | Integrity, status lifecycle and artifact-link tests |
 
 ## 9. Future extension points
 

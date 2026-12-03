@@ -58,11 +58,11 @@ flowchart TB
     INV["ARC-02 Input inventory and validation<br/>IDs, metadata, access, checks"]
     PRE["ARC-03 Preparation and conventional baseline"]
     LOS["ARC-04 LOS deformation product<br/>validity / quality / uncertainty"]
-    PROF["ARC-05 Stage profiler and experiment records"]
-    EXP["ARC-05 Controlled experiment runner"]
-    EVAL["ARC-06 Evaluation and gate"]
-    STORE["ARC-08 Run workspace and provenance"]
-    OUT["ARC-07 Product packaging and report"]
+    PROF["ARC-05 Stage profiler"]
+    EXP["ARC-06 Controlled experiment manager"]
+    EVAL["ARC-07 Evaluation and gate"]
+    STORE["ARC-09 Run workspace and provenance"]
+    OUT["ARC-08 Product packaging and report"]
     CFG --> INV --> PRE --> LOS
     CFG --> PRE
     PRE --> PROF
@@ -146,6 +146,7 @@ The gate and cost definition must be established before optimization, and may be
 ```mermaid
 flowchart TD
     P["Complete one-city feasibility and baseline pilot"]
+    PROFILE["Profile processing stages"]
     F{"Is the conventional baseline feasible?"}
     D3{"Does at least one optimization reduce cost<br/>and satisfy the predefined quality gate?"}
     C["Continue D3; assess conditional cross-city transfer"]
@@ -159,7 +160,7 @@ flowchart TD
     F -->|"no"| D1
     D3 -->|"yes"| C
     D3 -->|"no"| NO
-    P --> D2
+    P --> PROFILE --> D2
     D2 -->|"yes"| TRY
     D2 -->|"no"| OTHER
 ```
@@ -174,10 +175,11 @@ D2 is an independent profiling-triggered consideration, not a default path. If b
 | ARC-02 Inventory and validation | Verify product IDs, dates, coverage, metadata, access, and compatibility | Catalogue records and local manifests | Validated inventory and issue list | Official catalogues, storage, metadata rules | No phase-preserving product, missing metadata, incompatible acquisition |
 | ARC-03 Preparation/baseline | Execute the chosen conventional chain with explicit stage boundaries | Frozen input set/configuration, auxiliary data | Intermediates and baseline run status | Processor/manual, CPU/RAM/storage | Input gaps, failed co-registration, invalid phase, OOM, unsupported setting |
 | ARC-04 LOS product | Produce georeferenced LOS displacement and supported quality information | Processed time series/intermediates | LOS raster/map, valid mask, metadata, uncertainty if supported | Processing outputs and geometry | Unwrap/network/inversion failure, unresolved reference/units, invalid grid |
-| ARC-05 Profiler/experiment manager | Measure resource use and preserve controlled run differences | Baseline/experiment configs and run events | Stage profile and experiment manifest | Instrumentation; consistent hardware | Timing boundary unavailable, run mismatch, missing resource metric |
-| ARC-06 Evaluation | Compare baseline, references, coverage, uncertainty, and cost; apply gate | Comparable outputs and frozen protocol | Evaluation tables and gate outcome | Evaluation methods; valid references where available | Incompatible period/geometry/grid, insufficient common support |
-| ARC-07 Product packaging | Package maps, tables, caveats, and report | LOS products and evaluation | Reproducible report and product manifest | ARC-01 through ARC-06 | Missing provenance or incomplete metric set |
-| ARC-08 Run workspace/observability | Keep raw/intermediate/final artifacts separated; track status and logs | Inputs, run events, manifests | Run directory/index and logs | Local storage and integrity rules | Disk exhaustion, checksum mismatch, permission/access failure |
+| ARC-05 Stage profiler | Measure resource use at explicit processing-stage boundaries | Baseline/experiment stage events and hardware context | Stage profile and resource record | Instrumentation; consistent hardware | Timing boundary unavailable, incomparable conditions, missing resource metric |
+| ARC-06 Experiment manager | Preserve frozen baseline and controlled run differences | Baseline configuration and declared parameter changes | Experiment manifest and run linkage | ARC-01, ARC-03, ARC-05 | Undeclared baseline drift, duplicate ID, missing run/config record |
+| ARC-07 Evaluation | Compare baseline, references, coverage, uncertainty, and cost; apply gate | Comparable outputs and frozen protocol | Evaluation tables and gate outcome | Evaluation methods; valid references where available | Incompatible period/geometry/grid, insufficient common support |
+| ARC-08 Product packaging | Package maps, tables, caveats, and report | LOS products, evaluation, and provenance references | Reproducible report and product manifest | ARC-01 through ARC-07; ARC-09 | Missing provenance or incomplete metric set |
+| ARC-09 Run workspace/observability | Keep raw/intermediate/final artifacts separated; track status and logs | Inputs, run events, manifests | Run directory/index and logs | Local storage and integrity rules | Disk exhaustion, checksum mismatch, permission/access failure |
 
 ## 10. Conceptual data contracts
 
@@ -254,4 +256,4 @@ The architecture cannot eliminate physical measurement limitations or make an un
 
 ## 15. Unresolved decisions and traceability
 
-Pilot city/AOI/period, mission/product, processing software, ancillary inputs, output schema, storage, evaluation thresholds, efficiency definition, and optimization parameters remain open. Team tracks are assigned as recorded in [TEAM_AND_TASKS.md](TEAM_AND_TASKS.md). Evidence needed to resolve technical decisions is listed in [DECISION_LOG.md](DECISION_LOG.md); candidates and sources are in [DATA_AND_RESEARCH.md](DATA_AND_RESEARCH.md). The corresponding proposed software units and tests are in [DOC03_MODULE_BREAKDOWN.md](DOC03_MODULE_BREAKDOWN.md).
+Pilot city/AOI/period, mission/product, processing software, ancillary inputs, output schema, storage, evaluation thresholds, efficiency definition, and optimization parameters remain open. Individual responsibilities, workstream assignments, module owners, task owners, and reviewers remain **TBD**, as recorded in [TEAM_AND_TASKS.md](TEAM_AND_TASKS.md). Evidence needed to resolve technical decisions is listed in [DECISION_LOG.md](DECISION_LOG.md); candidates and sources are in [DATA_AND_RESEARCH.md](DATA_AND_RESEARCH.md). The corresponding proposed software units and tests are in [DOC03_MODULE_BREAKDOWN.md](DOC03_MODULE_BREAKDOWN.md).

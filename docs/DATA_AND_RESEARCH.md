@@ -51,7 +51,7 @@ InSAR processing combines observations acquired from compatible geometries to fo
 | Acquisition characteristics | Multiple imaging modes. Current observation plans and regional cadence must be checked; mission history and platform status affect repeat coverage. [R1] | Mission is designed for repeat observations; exact collection, product, mode, and city coverage must be queried. [R2, R3] | Product/mode-specific acquisition; do not infer phase-preserving archive coverage from a backscatter product. [R5] |
 | Data format / phase relevance | SLC contains complex amplitude and phase; GRD is detected amplitude and phase is lost. [R1] | NASA reports validated L-band Level 0–2 collections from acquisitions beginning 2026-10-21, released 2026-11-06; confirm product fields and phase suitability for the chosen workflow. [R2] | JAXA's public ScanSAR Level 2.2 product is normalized radar backscatter/ARD, not proof of an interferometric SLC archive. Obtain the exact phase-capable product and terms separately. [R5] |
 | Spatial / temporal coverage | CDSE documents world coverage for SLC archive periods, with non-Europe coverage beginning later than Europe in the current archive description. Query exact AOI and dates. [R1] | NASA and ISRO describe the mission as global L/S-band observation; exact usable collections over a pilot city remain to verify. [R2, R3] | Exact AOI, dates, track, and phase-capable product availability are **TO VERIFY**. |
-| Access route | Copernicus Data Space Ecosystem; Bhoonidhi may also distribute Sentinel data in India. Check account, access, product availability, and terms at acquisition time. [R1, R4] | NASA lists L-band access through ASF DAAC and S-band/paired L-band access through ISRO's Bhoonidhi portal. [R2, R4] | JAXA EORC product pages/catalogue; verify exact product access, license, and research-use conditions. [R5] |
+| Access route | Copernicus Data Space Ecosystem. Check account, exact product availability, access, and terms at acquisition time. [R1] | NASA lists L-band access through ASF DAAC and S-band/paired L-band access through ISRO's Bhoonidhi portal. [R2, R4] | JAXA EORC product pages/catalogue; verify exact product access, license, and research-use conditions. [R5] |
 | Processing relevance | Candidate primary input for an initial conventional InSAR pilot; no city/date coverage asserted. | Optional candidate, not required by the challenge or baseline; newer products and software compatibility require verification. | Optional alternative/context only after product-level access and processing compatibility checks. |
 | Limitations / risks | Archive coverage and cadence depend on acquisition plans; data volume and coherence vary by city/period; SLC selection and precise metadata matter. | Newly available validated collections do not imply continuous coverage over the selected AOI or immediate CPU feasibility. | Public backscatter products may not carry phase needed for InSAR; other products can have separate availability/terms. |
 | Project status | **Candidate; no pilot acquisitions queried or selected** | **Optional candidate; no pilot acquisitions queried or selected** | **Research candidate only; no product selected** |
@@ -78,11 +78,27 @@ No processor is selected. Tool suitability must be checked using the actual sele
 
 For each shortlisted chain, run a small feasibility spike and record: product compatibility; workflow stages exposed; output metadata; reproducibility; CPU/RAM/disk demand; installability on available OS; license; documentation quality; and whether stage timing can be measured. Do not choose SNAP, ISCE3, MintPy, or any other tool without comparing the actual workflow and resource envelope.
 
+### Comparative screening matrix
+
+The comparison below is based on the cited project documentation, not on a local benchmark. The tools occupy different workflow layers, so a row-by-row comparison is not a performance ranking.
+
+| Criterion | SNAP / S1TBX | ISCE3 | MintPy |
+|---|---|---|---|
+| Documented role | SAR product readers/writers and SAR processing toolbox, including Sentinel-1 support [R6] | General-purpose SAR processing library/framework developed as the NISAR processing platform [R7] | InSAR time-series analysis of prepared interferogram stacks [R8] |
+| Input boundary | Product readers exist; exact product level, graph, and interferometric chain must be tested [R6] | Workflow and inputs depend on the selected ISCE3 application; project integration remains to verify [R7] | Reads coregistered, unwrapped interferograms and associated geometry; not a raw-SLC-to-map substitute [R8] |
+| Automation / stage visibility | Graph Processing Framework supports graphical or command-line execution; verify that required processing stages can be instrumented individually [R6] | Python bindings expose documented processing algorithms; a project workflow and stage boundaries still need to be established [R7] | Routine time-series application and individual utilities are documented; per-stage timing for this study must be added/verified [R8] |
+| CPU and memory evidence | Documentation describes tiled memory handling and multithreading/multicore support; actual laptop RAM and runtime are **TO VERIFY** [R6] | Official installation documentation offers CPU-only and GPU-enabled Conda packages; use the CPU option for feasibility testing [R7] | No performance assumption is made; profile the selected stack and available hardware [R8] |
+| License reported by project source | GNU GPL [R6] | Apache 2.0 [R7] | GPLv3+ [R8] |
+| Possible role in this project | Candidate conventional SAR-processing chain | Candidate processing framework; integration complexity must be measured | Candidate downstream time-series step after compatible upstream processing |
+| Unresolved checks | Supported OS/JDK for chosen release, complete output compatibility, reproducible headless run, stage-level accounting | Selected application, supported input/product path, installation effort, data contracts, stage accounting | Upstream format compatibility, geometry conventions, stack size, reproducibility, stage-level accounting |
+
+Selection should be based on a recorded feasibility test and verified documentation for the chosen version. License compatibility and source citations do not establish technical suitability. No tool is selected by this comparison.
+
 ## 6. Existing deformation products and validation sources
 
 | Source type | Possible role | Comparability requirements | Availability status |
 |---|---|---|---|
-| GNSS/geodetic time series | Independent reference if site, component, epoch, reference frame, and quality are suitable | Co-located or spatially representative points; overlap with observation period; compatible 3-D components or justified LOS projection; documented uncertainties and datum | **TO VERIFY** by candidate city; Survey of India geodetic data catalogue is a discovery lead, not proof that needed station series are downloadable. [R13] |
+| GNSS/geodetic time series | Independent reference if site, component, epoch, reference frame, and quality are suitable | Co-located or spatially representative points; overlap with observation period; compatible 3-D components or justified LOS projection; documented uncertainties and datum | **TO VERIFY** by candidate city; the Survey of India catalogue page lists geospatial and geodetic-data information but does not establish access to a required local station time series. [R13] |
 | Published InSAR map/study | Contextual comparison; may be independent only if source measurements/method and period are adequately independent and comparable | Observation period, footprint, geometry, units, sign, reference convention, spatial support, and method/provenance | City publications exist [R9-R11]; underlying maps/data and compatibility remain to verify |
 | NISAR or another mission product | Potential cross-sensor comparison if measurement periods and look geometry are comparable | Product level, observation dates, incidence/look vector, processing method, spatial overlap, reference frame, and uncertainty | Mission data availability is documented; city-specific comparable products are not established [R2-R4] |
 | DEM / topographic data | Topographic phase correction and geolocation support | Coverage, vertical datum, resolution, voids, license, and processor compatibility | Candidate; exact product/source **TO VERIFY** |
@@ -92,7 +108,28 @@ Published-map comparisons are valid only when observation periods, spatial cover
 
 ## 7. City feasibility workflow
 
-Do not assign arbitrary scores. For each city, complete an evidence checklist:
+Do not assign arbitrary scores or select a pilot by familiarity. Apply the same sequence to Delhi NCR, Kolkata, and Ahmedabad:
+
+1. Define candidate study-area proposals and a search-period envelope without freezing the city or inventing acquisition dates.
+2. Query official catalogues and preserve the exact query URL/parameters, access date, product IDs, product level, acquisition dates, geometry, footprint, and access outcome.
+3. Confirm that candidate inputs preserve the phase information needed by the selected processing route; do not treat GRD/backscatter products as an InSAR-ready SLC stack.
+4. Search for potential independent references and record whether a candidate source is accessible, independent, and sufficiently comparable. An unavailable reference is a documented limitation, not a reason to report baseline agreement as accuracy.
+5. Estimate data volume and run a small processor-feasibility test on available CPU-first hardware before freezing the production AOI/period.
+6. Apply the evidence gates below. If no city passes, narrow the AOI/period or investigate the conditional D1 route; do not start all three cities in parallel.
+7. If more than one candidate passes, document the trade-offs and the team's selection decision without inventing numerical scores. The remaining candidates stay conditional until the pilot decision gate is passed.
+
+| Feasibility gate | Evidence required | Decision treatment |
+|---|---|---|
+| Phase-preserving observations | Official catalogue query, exact product type/IDs, dates, footprints and geometry for the proposed AOI/period | No suitable phase-bearing inputs: candidate does not pass this proposal; revise search scope |
+| Geometry and coverage | Acquisition geometry and common footprint, with gaps and excluded areas recorded | Incompatible or insufficient common support: revise proposal and document limits |
+| Access, licensing, and integrity | Provider access result, applicable terms, data volume, and provenance record | Unresolved rights/access blocks acquisition or redistribution claims |
+| Reference investigation | Search record and comparability assessment covering period, spatial support, geometry, units, reference frame, uncertainty and independence | If no suitable reference is found, record independent validation as unavailable; do not substitute the baseline |
+| CPU/storage feasibility | Hardware inventory, product/intermediate volume estimate and a measured small test | If infeasible, narrow scope and re-test before adopting another direction |
+| Scientific and project scope | Fixed area/period rationale, LOS measurement suitability and manageable pilot objectives | Freeze one pilot only after the above evidence is reviewed |
+
+No numerical minimum acquisition count, coverage fraction, RAM limit, or accuracy threshold is specified here. These remain **TO BE DEFINED BEFORE EXPERIMENTS** or **TO VERIFY** as appropriate.
+
+For each city, record this evidence checklist:
 
 | Feasibility dimension | Evidence to collect |
 |---|---|
@@ -131,20 +168,20 @@ No large raw dataset is to be committed to this workspace. The exact local stora
 
 ## 10. References
 
-The references below were accessed or checked for this documentation snapshot on 2026-12-04. Product catalogs must be queried again when a specific pilot AOI and period are proposed.
+The source pages below were checked on **2026-12-04**. This date records the documentation review, not a city-specific data query. Recheck mutable product catalogues and mission-access pages when an AOI and period are proposed. Each row identifies the source URL, the claim checked, and its access date.
 
-| Ref. | Source | Claim/topic supported |
-|---|---|---|
-| R1 | Copernicus Data Space Ecosystem, [Sentinel-1 documentation](https://documentation.dataspace.copernicus.eu/Data/SentinelMissions/Sentinel1.html) | Mission/product details; SLC complex phase vs GRD detected amplitude; data archive/access and observation-scenario caveats |
-| R2 | NASA Science, [NISAR mission](https://science.nasa.gov/mission/nisar/) | Mission partners, L/S bands, launch, validated L-band release statement, and NASA-listed access routes |
-| R3 | ISRO, [NISAR mission overview](https://www.isro.gov.in/Mission_GSLVF16_NISAR_Home.html) | NASA/ISRO mission design and L/S-band context |
-| R4 | NRSC/ISRO, [Bhoonidhi portal](https://bhoonidhi.nrsc.gov.in/) | Indian remote-sensing catalogue, Sentinel distribution, and NISAR S-SAR data portal information |
-| R5 | JAXA EORC, [ALOS-2/PALSAR-2 product information](https://www.eorc.jaxa.jp/ALOS/en/dataset/palsar2_l22_e.htm) | PALSAR-2 ScanSAR L2.2 normalized-backscatter product; product-specific archive limits |
-| R6 | ESA STEP, [Sentinel-1 Toolbox overview, version 14 documentation](https://step.esa.int/main/wp-content/help/versions/14.0.0/snap-toolboxes/eu.esa.microwavetbx.sar.op.sar.processing.ui/general/Overview.html) | S1TBX capabilities, graph/command-line support, memory/multicore notes, GPL license |
-| R7 | ISCE Framework, [ISCE3 documentation](https://isce-framework.github.io/isce3/) | SAR framework purpose, Apache 2.0 license, Python bindings, CPU and GPU package options |
-| R8 | MintPy, [official documentation](https://mintpy.readthedocs.io/en/latest/) | Time-series inputs/outputs, compatible upstream products, GPLv3+ licensing information |
-| R9 | Garg, S. et al., [Land Subsidence in Delhi, India investigated using Sentinel-1 InSAR measurements](https://gfzpublic.gfz.de/pubman/faces/ViewItemOverviewPage.jsp?itemId=item_5002299_1), EGU General Assembly 2020 abstract | Existence of prior Sentinel-1 PS-InSAR research in Delhi NCR; not project validation data |
-| R10 | [Two decades of land subsidence in Kolkata, India revealed by InSAR and GPS measurements](https://doi.org/10.1007/s11069-023-06107-6), *Natural Hazards* (2023) | Prior Kolkata InSAR/GPS study context; underlying data and comparability remain to verify |
-| R11 | [Mapping Land Subsidence in Ahmedabad City, India: Interpreting InSAR-Derived Land Subsidence with Auxiliary Data](https://doi.org/10.5194/isprs-annals-X-G-2025-613-2025), ISPRS Annals (2025) | Published Ahmedabad Sentinel-1 SBAS study context and reported 2020–2023 descending acquisitions |
-| R12 | USGS, [InSAR methods for land-subsidence studies](https://ca.water.usgs.gov/mojave/inSAR-methods.html) | Conceptual LOS displacement and InSAR interpretation caveats |
-| R13 | Survey of India, [Data Catalogue](https://surveyofindia.gov.in/pages/data-catalogue) | Geodetic data catalogue as a discovery lead; does not establish access to a required local GNSS time series |
+| Ref. | Source and URL | Source description / claim checked | Accessed |
+|---|---|---|---|
+| R1 | Copernicus Data Space Ecosystem, [Sentinel-1 documentation](https://documentation.dataspace.copernicus.eu/Data/SentinelMissions/Sentinel1.html) | Official product documentation: SLC pixels contain complex amplitude and phase; GRD is detected amplitude and phase is lost. The page also records mission-scenario changes and archive extents; those do not establish coverage for a selected AOI. | 2026-12-04 |
+| R2 | NASA Science, [NISAR mission and data release](https://science.nasa.gov/mission/nisar/) | Official NASA mission page: joint mission, L/S bands, validated L-band Level 0–2 collections from acquisitions beginning 2026-10-21, release dated 2026-11-06, and NASA-listed access routes. | 2026-12-04 |
+| R3 | ISRO, [NISAR mission overview](https://www.isro.gov.in/Mission_GSLVF16_NISAR_Home.html) | Official mission overview: joint NASA–ISRO mission, L- and S-band, and interferometric/polarimetric capability. | 2026-12-04 |
+| R4 | NRSC/ISRO, [Bhoonidhi NISAR S-SAR data-products release](https://bhoonidhi.nrsc.gov.in/NISAR/NisarProducts.html) | Official release page: S-band products through Bhoonidhi and named standard, interferometric, and offset product classes. Product presence on the release page is not proof of coverage over a candidate city. | 2026-12-04 |
+| R5 | JAXA EORC, [ALOS-2/PALSAR-2 ScanSAR product information](https://www.eorc.jaxa.jp/ALOS/en/dataset/palsar2_l22_e.htm) | Official product page: ScanSAR Level 2.2 is normalized radar backscatter/CEOS-ARD NRB; it is not evidence that a phase-preserving product is available for this project. | 2026-12-04 |
+| R6 | ESA STEP, [Sentinel-1 Toolbox overview, version 14 documentation](https://step.esa.int/main/wp-content/help/versions/14.0.0/snap-toolboxes/eu.esa.microwavetbx.sar.op.sar.processing.ui/general/Overview.html) | Official S1TBX overview: SAR readers/writers and processing, graph-based GUI/command-line execution, tiled memory management, multithreading/multicore support, and GNU GPL licensing. | 2026-12-04 |
+| R7 | ISCE Framework, [ISCE3 documentation](https://isce-framework.github.io/isce3/) | Official documentation: SAR library/framework, C++/CUDA algorithms exposed through Python bindings, CPU-only and GPU-enabled Conda packages, and Apache 2.0 license. | 2026-12-04 |
+| R8 | MintPy, [official documentation](https://mintpy.readthedocs.io/en/latest/) and [official LICENSE](https://github.com/insarlab/MintPy/blob/main/LICENSE) | Official docs describe prepared, co-registered/unwrapped interferogram stacks and LOS time-series outputs; docs identify GPLv3+ licensing. MintPy is downstream time-series software, not a raw-SLC processing chain. | 2026-12-04 |
+| R9 | Garg, S. et al., [Land Subsidence in Delhi, India investigated using Sentinel-1 InSAR measurements](https://gfzpublic.gfz.de/pubman/faces/ViewItemOverviewPage.jsp?itemId=item_5002299_1), EGU General Assembly 2020 abstract | Existence of prior Sentinel-1 PS-InSAR research in Delhi NCR; not project validation data | 2026-12-04 |
+| R10 | [Two decades of land subsidence in Kolkata, India revealed by InSAR and GPS measurements](https://doi.org/10.1007/s11069-023-06107-6), *Natural Hazards* (2023) | Prior Kolkata InSAR/GPS study context; underlying data and comparability remain to verify | 2026-12-04 |
+| R11 | [Mapping Land Subsidence in Ahmedabad City, India: Interpreting InSAR-Derived Land Subsidence with Auxiliary Data](https://doi.org/10.5194/isprs-annals-X-G-2025-613-2025), ISPRS Annals (2025) | Published Ahmedabad Sentinel-1 SBAS study context and reported 2020–2023 descending acquisitions | 2026-12-04 |
+| R12 | USGS, [InSAR methods for land-subsidence studies](https://ca.water.usgs.gov/mojave/inSAR-methods.html) | Conceptual LOS displacement and InSAR interpretation caveats | 2026-12-04 |
+| R13 | Survey of India, [Data Catalogue](https://surveyofindia.gov.in/pages/data-catalogue) | Geospatial/geodetic-data information as a discovery lead; does not establish access to a required local GNSS time series | 2026-12-04 |

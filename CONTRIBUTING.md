@@ -11,7 +11,7 @@
 
 ## 1. Introduction
 
-This workspace currently contains project documentation only; there is no implemented processing pipeline or selected software stack. This guide sets a practical process for future work without pretending that Git hosting, CI, or application code is already in place. Person-owned tracks and task boundaries are defined in [TEAM_AND_TASKS.md](docs/TEAM_AND_TASKS.md).
+This workspace currently contains project documentation only; there is no implemented processing pipeline or selected software stack. This guide sets a practical process for future work without pretending that Git hosting, CI, or application code is already in place. Proposed workstreams, task boundaries, and dependencies are defined in [TEAM_AND_TASKS.md](docs/TEAM_AND_TASKS.md); no individual ownership is assigned.
 
 Before proposing technical work, read the [project definition](docs/DOC01_PROJECT_DEFINITION.md), [architecture](docs/DOC02_SYSTEM_ARCHITECTURE.md), [module specification](docs/DOC03_MODULE_BREAKDOWN.md), [implementation plan](docs/DOC04_IMPLEMENTATION_PLAN.md), [evaluation protocol](docs/EVALUATION_PROTOCOL.md), [status dashboard](docs/PROJECT_STATUS.md), and [decision log](docs/DECISION_LOG.md). Follow the factual-integrity rules in [AGENTS.md](AGENTS.md).
 
@@ -24,7 +24,7 @@ Before proposing technical work, read the [project definition](docs/DOC01_PROJEC
 - Pair every cost claim with its quality, coverage, and uncertainty/reliability consequences.
 - Prefer a reproducible, CPU-first solution appropriate to ordinary student hardware.
 - Keep change sets focused; update related documents together when a decision changes.
-- Follow the assigned parent tracks and subtracks in [TEAM_AND_TASKS.md](docs/TEAM_AND_TASKS.md); do not change ownership without updating the decision log and affected task rows.
+- Use the proposed workstreams and dependencies in [TEAM_AND_TASKS.md](docs/TEAM_AND_TASKS.md). Keep all individual, module, task, and reviewer ownership **TBD** until explicitly assigned.
 
 ## 3. Repository setup expectations
 
@@ -139,6 +139,6 @@ A technical proposal should include the requirement it serves, alternatives cons
 
 ## 12. Collaboration and conflict resolution
 
-The confirmed track assignments are Yash Mishra—A (A1/A2), Sohan—B (B1/B2), Saksham—C (C1/C2), and Shivani—D (D1/D2). The task catalogue in [TEAM_AND_TASKS.md](docs/TEAM_AND_TASKS.md) maps deliverables and dependencies to those subtracks. Reviewer pairings and task ownership outside the listed catalogue remain TBD.
+The confirmed team members are Yash Mishra, Sohan, Saksham, and Shivani. Their responsibilities, workstream assignments, module owners, task owners, and reviewers are **TBD**. The task catalogue in [TEAM_AND_TASKS.md](docs/TEAM_AND_TASKS.md) maps deliverables and dependencies to proposed workstreams, not to people.
 
 Meeting cadence and integration owner are not set. A proposed lightweight check-in can review: completed evidence, next dependency, blocker, decision needed, and status-document updates. Resolve technical disagreements by returning to the requirement and evidence; if evidence is not yet available, record the alternatives and keep the decision open rather than silently choosing a side.

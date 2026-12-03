@@ -81,7 +81,16 @@ Do not invent numeric runtime, memory, accuracy, or saving thresholds. Do not ch
 
 For baseline and experiment, compare on a documented common valid-pixel intersection after confirming that CRS, grid, LOS direction, units, sign convention, and temporal reference are compatible. Candidate summary statistics include absolute error, mean absolute error (MAE), root mean squared error (RMSE), robust quantiles, spatial correlation, and deformation-rate difference where both outputs support rates.
 
-The report must include the spatial mask, denominator, excluded pixels, any resampling, and the difference field. This measures **baseline agreement only**. A low MAE or high correlation cannot establish geophysical accuracy if the baseline is not truth.
+#### Raster alignment and comparison procedure
+
+1. **Check the meaning before the grid.** Confirm the same LOS direction/geometry, sign, units, reference epoch or rate interval, temporal reference, and uncertainty interpretation. A rate map and a cumulative displacement map are not directly comparable without a justified conversion.
+2. **Check the grid metadata.** Record CRS, affine transform, width/height, pixel spacing, raster origin, and spatial footprint for each raster. Matching CRS labels alone do not prove pixel alignment.
+3. **Choose a comparison grid and mask before computing statistics.** Prefer the common native grid when it is already compatible. If transformation is necessary, record the target grid, resampling method, and source/target resolution. Avoid repeated resampling. Use categorical nearest-neighbor resampling for masks; choose and justify an appropriate method for continuous LOS data. Do not interpolate across NoData or invalid regions.
+4. **Construct and publish the valid support.** Apply each product's validity rules, then form a common-valid mask for paired pixel differences. State the declared AOI, mask logic, pixel count and area, exclusions, and denominator. Also report each product's valid coverage over the fixed AOI so a shrinking common mask cannot conceal coverage loss.
+5. **Account for pixel area.** If cell area varies materially across the comparison grid, report an area-weighted summary or transform to a suitable equal-area grid using a documented method. Do not use pixel count as area without checking the projection.
+6. **Compute only preselected metrics.** Preserve the difference raster and calculate the predeclared bias/error/association summaries on the stated support. Report units, sign, denominator, missingness, and any aggregation. Do not select the best metric after seeing the outputs.
+
+The report must include the spatial mask, denominator, excluded pixels, resampling, and difference field. This measures **baseline agreement only**. A low MAE or high correlation cannot establish geophysical accuracy if the baseline is not truth.
 
 ### 5.2 Independent-reference agreement
 
@@ -92,7 +101,11 @@ Use GNSS/geodetic observations, or a published/product reference, only after doc
 - spatial support and co-location/representativeness;
 - geometry, coordinate frame, units, sign convention, and uncertainty.
 
-For a GNSS comparison, project a valid 3-D displacement vector into the radar LOS only when the required vector and look geometry are available. Do not compare vertical-only measurements directly to LOS without an explicit, defensible assumption. If the reference is not sufficiently comparable, report it as contextual evidence, not validation.
+For a GNSS comparison, project a valid 3-D displacement vector into the radar LOS only when the required vector and look geometry are available. Do not compare vertical-only measurements directly to LOS without an explicit, defensible assumption. Match temporal intervals/reference epochs and account for point-to-pixel representativeness and the reference's stated uncertainty. If the reference is not sufficiently comparable, report it as contextual evidence, not validation.
+
+#### If independent reference data are unavailable
+
+Record `INDEPENDENT REFERENCE: NOT AVAILABLE` (or `NOT COMPARABLE`) with the searches performed, access outcome, and reason for exclusion. Do not enter zero error, treat the baseline as a substitute truth set, or state that independent accuracy was validated. Baseline agreement, valid coverage, output uncertainty/reliability, and computational cost can still be reported as separate dimensions. Before optimization, the quality gate must state how missing independent reference evidence affects a pass decision; if the gate cannot be evaluated under its declared rules, report `NOT EVALUABLE`, not a pass.
 
 ### 5.3 Spatial coverage
 
@@ -144,7 +157,9 @@ No threshold is supplied here. If no defensible threshold can be established, th
 
 Run enough repetitions to characterize measurement noise; the number is **TO BE DEFINED BEFORE EXPERIMENTS** based on available time, hardware stability, and run cost. Report individual values and a preselected summary, not only the best run. Distinguish algorithm variability from operating-system/background variation. If inferential statistics are used, explain sampling, spatial dependence, and interval construction; do not treat millions of correlated pixels as independent samples.
 
-For spatial map comparisons, preserve the common-support mask and describe spatial aggregation. For reference observations, report their uncertainty and sampling limitations. If the available evidence cannot support statistical inference, label results descriptive.
+Raster pixels are not generally independent observations. Spatial filtering, resampling, deformation fields, atmospheric signals, and shared input errors can create spatial autocorrelation; treating thousands or millions of pixels as independent can produce misleadingly narrow confidence intervals and overstated significance.
+
+For spatial map comparisons, preserve the common-support mask and describe spatial aggregation. If inference is justified, use a method that respects spatial dependence (for example, spatial block resampling) and explain how block size was selected from observed correlation structure or a defensible physical/processing scale. Report sensitivity to reasonable block choices, the number of blocks/independent units, and the limitations of that approximation. Do not select block size to obtain a preferred result. For sparse independent references, the station/reference unit—not the raster pixel count—is the relevant sampling unit. If the available evidence cannot support statistical inference, report descriptive results without inferential p-values or confidence claims.
 
 ## 9. Cross-city evaluation
 
@@ -184,18 +199,35 @@ Only proceed after the single-city D3 decision gate. Use the same protocol where
 
 These templates contain no fabricated results.
 
-## 11. Limitations and reporting requirements
+## 11. Hypothetical worked example (symbolic; not project results)
+
+This example shows the shape and decision logic of a report. It contains **no measured values, no selected thresholds, and no claim that an experiment has been run**. All symbols below must be replaced only by measured data after the protocol is frozen.
+
+| Report field | Hypothetical entry |
+|---|---|
+| Experiment / baseline | `EXP-HYP` / `BASE-HYP` (illustrative identifiers only) |
+| Cost boundary | Same predeclared boundary for both runs; measured costs are `C_base` and `C_exp` |
+| Relative cost change | `r_cost = (C_base - C_exp) / C_base`, when `C_base > 0`; compare to the cost rule frozen in the protocol |
+| Baseline agreement | `Q_base-exp`, computed on the predeclared common-valid raster support; compare only to the predeclared quality criterion |
+| Valid coverage | `V_base` and `V_exp`, each over the same fixed AOI; report `V_exp - V_base` and the denominators |
+| Uncertainty / reliability | `U_base` and `U_exp` using the stated method; if not produced, report `NOT PRODUCED` and apply the gate's stated rule |
+| Independent reference | `NOT AVAILABLE` in this hypothetical example; independent accuracy is therefore `NOT EVALUABLE` and is not inferred from baseline agreement |
+| Gate wording | `PASS` is allowed only if the predeclared cost rule and all applicable quality, coverage, uncertainty, and missing-reference conditions are satisfied; otherwise report `FAIL` or `NOT EVALUABLE` with the reason |
+
+**Example of appropriately bounded hypothetical wording:** “If the measured cost reduction satisfies the frozen efficiency rule, raster agreement and coverage satisfy the frozen gate, uncertainty/reliability is acceptable under its predeclared rule, and the protocol permits evaluation without an independent reference, the experiment may pass that protocol. Independent-reference accuracy remains unevaluated in this scenario.” This is conditional wording, not a finding.
+
+## 12. Limitations and reporting requirements
 
 The chosen baseline may itself be biased or incomplete. Suitable independent data may not exist. The available satellite geometry may observe only a projection of motion. Atmospheric, orbital, coherence, unwrapping, reference-point, and land-cover effects can limit interpretation. Cost results apply to the measured hardware/software/input configuration and should not be generalized without tests.
 
 Every reported computational saving must be accompanied by its corresponding changes in baseline agreement, independent-reference agreement where available, valid coverage, and uncertainty/reliability. State which dimensions were unavailable and why.
 
-## 12. Related documents
+## 13. Related documents
 
 - [Project requirements and success criteria](DOC01_PROJECT_DEFINITION.md)
 - [Architecture and data contracts](DOC02_SYSTEM_ARCHITECTURE.md)
 - [Module interfaces and tests](DOC03_MODULE_BREAKDOWN.md)
 - [Phase gates](DOC04_IMPLEMENTATION_PLAN.md)
 - [Data/reference comparability](DATA_AND_RESEARCH.md)
-- [Assigned task catalogue and track owners](TEAM_AND_TASKS.md)
+- [Unassigned task catalogue and proposed workstreams](TEAM_AND_TASKS.md)
 - [Decision register](DECISION_LOG.md)

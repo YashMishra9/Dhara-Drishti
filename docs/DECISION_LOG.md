@@ -101,27 +101,16 @@ This register is authoritative for project-level decisions. Decision dates are o
 - **Dependencies:** Hardware inventory and baseline profiling in [DOC04_IMPLEMENTATION_PLAN.md](DOC04_IMPLEMENTATION_PLAN.md).
 - **Decision date:** Not recorded.
 
-### D-009 — Keep responsibilities unassigned (superseded)
-
-- **Status:** SUPERSEDED by D-011
-- **Context:** The initial planning version listed team members without mapping individual ownership.
-- **Decision:** Responsibilities were initially left unassigned; this is no longer the current ownership state.
-- **Rationale:** Preserve the historical reason that early drafts used TBD owners without treating that state as current.
-- **Alternatives:** None.
-- **Consequences:** Use D-011 and [TEAM_AND_TASKS.md](TEAM_AND_TASKS.md) for current assignments.
-- **Dependencies:** D-011.
-- **Decision date:** Not recorded.
-
-### D-011 — Assign each member a parent track and subtracks
+### D-009 — Keep individual responsibilities unassigned
 
 - **Status:** CONFIRMED
-- **Context:** The project needs clear person-specific ownership, broken into smaller work areas and actionable tasks.
-- **Decision:** Yash Mishra owns parent track A (A1 data/reference feasibility; A2 pilot selection/geography). Sohan owns parent track B (B1 workflow/input readiness; B2 conventional baseline/LOS products). Saksham owns parent track C (C1 profiling/cost definition; C2 controlled optimization). Shivani owns parent track D (D1 quality gate/protocol; D2 evaluation/decision). Task-level responsibilities follow the mapping in [TEAM_AND_TASKS.md](TEAM_AND_TASKS.md).
-- **Rationale:** Four parent tracks provide a clear individual point of accountability while subtracks keep each scope manageable and preserve the pilot's dependency order.
-- **Alternatives:** Leave all personal tasks unassigned; use one undivided track per person.
-- **Consequences:** Update task/status documents to show these owners. Reviewer assignments and any work outside the listed tasks remain TBD; the scientific decision gates and scope constraints are unchanged.
-- **Dependencies:** [TEAM_AND_TASKS.md](TEAM_AND_TASKS.md), [PROJECT_STATUS.md](PROJECT_STATUS.md), [DOC04_IMPLEMENTATION_PLAN.md](DOC04_IMPLEMENTATION_PLAN.md).
-- **Decision date:** 2026-12-04.
+- **Context:** Four team members are identified, but no member has been allocated a workstream, module, task, or reviewer role.
+- **Decision:** Yash Mishra, Sohan, Saksham, and Shivani each have primary and secondary responsibilities marked **TBD**. Workstreams remain proposed and unassigned. Individual module ownership, task owners, and reviewers also remain **TBD**.
+- **Rationale:** Do not infer personal assignments from team order, example track labels, or planning structure.
+- **Alternatives:** Assign names to workstreams without an explicit allocation decision is rejected.
+- **Consequences:** Keep work breakdown and dependency descriptions actionable while leaving the owner/reviewer fields unassigned.
+- **Dependencies:** [TEAM_AND_TASKS.md](TEAM_AND_TASKS.md), [PROJECT_STATUS.md](PROJECT_STATUS.md).
+- **Decision date:** Not recorded.
 
 ### D-010 — Treat Sentinel-1/InSAR as a candidate and NISAR as optional
 
@@ -147,7 +136,7 @@ This register is authoritative for project-level decisions. Decision dates are o
 | O-07 | Map-quality thresholds | Baseline behavior, independent-reference capability, domain literature, measurement uncertainty, and pre-experiment rationale | OPEN; values TO BE DEFINED BEFORE EXPERIMENTS |
 | O-08 | Computational-efficiency definition | Cost boundary, primary metrics, hardware conditions, run repetitions, and treatment of trade-offs | OPEN; define before experiments |
 | O-09 | Independent validation source | Source/method, temporal overlap, spatial support, compatible geometry/units/reference frame, uncertainty and access | OPEN |
-| O-10 | Review pairings and risk-response owners | Team review of task load, reviewer independence, and risk ownership; track/task ownership is already assigned by D-011 | OPEN; reviewers and risk owners TBD |
+| O-10 | Future task owners and reviewers | Explicit team decision when work is ready to start; no assignments are implied by the proposed workstreams or task catalogue | OPEN; all owners and reviewers TBD |
 | O-11 | Storage and output format | Product consumer needs, processor compatibility, CRS/metadata requirements, storage volume, license and portability | OPEN |
 | O-12 | Conditional expansion city | Pilot gate passes; new city data/reference/compute feasibility and team capacity | OPEN; no expansion approved |
 

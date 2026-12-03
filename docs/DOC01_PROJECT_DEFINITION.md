@@ -169,11 +169,11 @@ The proposed sequence is: data/reference feasibility; single-city selection; fix
 
 | Challenge / need | Objective | Requirement | Architecture component | Module | Evaluation evidence | Expected deliverable |
 |---|---|---|---|---|---|---|
-| Computationally cheap mapping | Measure cost and test controlled changes | FR-05, FR-07; NFR-05 | ARC-05 Profiling/experiments | M05 | Stage runtime/resource comparison with output changes | Profile and experiment report |
+| Computationally cheap mapping | Measure cost and test controlled changes | FR-05, FR-07; NFR-05 | ARC-05 Stage profiler; ARC-06 Experiment manager | M05 | Stage runtime/resource comparison with output changes | Profile and experiment report |
 | Maps for Indian cities | Verify and select one pilot; conditionally transfer | FR-01, FR-04, FR-10 | ARC-01 Study configuration; ARC-02 Data inventory | M00, M01 | City/period/coverage evidence; post-pilot gate | Frozen pilot config and feasibility report |
 | Useful deformation output | Produce LOS map with support | FR-04, FR-06; NFR-09 | ARC-03 Baseline; ARC-04 LOS product | M03, M04 | Baseline and independent-reference dimensions kept distinct | LOS product and caveats |
-| Scalable/transferable approach | Reuse a comparable protocol when evidence permits | FR-03, FR-10; NFR-02, NFR-07 | ARC-01, ARC-06 Evaluation | M00, M06 | Configuration/protocol comparison across eligible cities | Conditional transfer assessment |
-| Trustworthy claims | Avoid unsupported accuracy/cost claims | FR-08, FR-09; NFR-06, NFR-08 | ARC-06 Evaluation; ARC-08 Provenance | M06, M07 | Coverage, uncertainty, source comparability, failure record | Auditable evaluation report |
+| Scalable/transferable approach | Reuse a comparable protocol when evidence permits | FR-03, FR-10; NFR-02, NFR-07 | ARC-01, ARC-07 Evaluation | M00, M06 | Configuration/protocol comparison across eligible cities | Conditional transfer assessment |
+| Trustworthy claims | Avoid unsupported accuracy/cost claims | FR-08, FR-09; NFR-06, NFR-08 | ARC-07 Evaluation; ARC-09 Provenance | M06, M07 | Coverage, uncertainty, source comparability, failure record | Auditable evaluation report |
 
 Architecture and module identifiers are defined in [DOC02_SYSTEM_ARCHITECTURE.md](DOC02_SYSTEM_ARCHITECTURE.md) and [DOC03_MODULE_BREAKDOWN.md](DOC03_MODULE_BREAKDOWN.md). Requirements remain proposed until accepted and implemented.
 
@@ -224,10 +224,10 @@ The process succeeds when the evidence package is reproducible and claims are co
 | R-03 | Independent reference data may be absent or incomparable | Cannot claim independent accuracy | Search for geodetic data; report limits; do not substitute baseline agreement | OPEN |
 | R-04 | Low coherence/phase decorrelation or atmospheric/orbit errors may reduce valid map coverage | Unreliable estimates or extensive masks | Define product quality and exclusions; document missing/invalid areas | OPEN |
 | R-05 | Optimization may reduce cost while degrading output | Invalid cost-only claim | Freeze gate before tests and report paired quality/coverage/uncertainty changes | OPEN |
-| R-06 | Team time and experience may constrain scope | Incomplete implementation | Use the assigned tracks and task boundaries; use phase gates and conditional scope | OPEN |
+| R-06 | Team time and experience may constrain scope | Incomplete implementation | Keep responsibilities unassigned until agreed; use phase gates and conditional scope | OPEN |
 | R-07 | External product/tool licenses may limit reuse or publication | Legal or reproducibility risk | Verify terms for each product and dependency before distribution | OPEN |
 
-Assumptions are intentionally limited to the challenge context and user-confirmed CPU-first/single-pilot scope. Data, tools, schedule, budgets, hardware models, and scientific findings are not assumed. Team track assignments are recorded in [TEAM_AND_TASKS.md](TEAM_AND_TASKS.md). The study is limited by the chosen city, acquisition geometry, observation period, processing chain, and available independent references.
+Assumptions are intentionally limited to the challenge context and user-confirmed CPU-first/single-pilot scope. Data, tools, schedule, budgets, hardware models, scientific findings, and individual responsibilities are not assumed. Proposed workstreams and the unassigned team matrix are recorded in [TEAM_AND_TASKS.md](TEAM_AND_TASKS.md). The study is limited by the chosen city, acquisition geometry, observation period, processing chain, and available independent references.
 
 ## 16. Future scope
 
@@ -240,6 +240,6 @@ Only after pilot evidence supports continuation may the team consider the remain
 - [Phases and decision gates](DOC04_IMPLEMENTATION_PLAN.md)
 - [Mission, city, software, and reference research](DATA_AND_RESEARCH.md)
 - [Metrics and experiment protocol](EVALUATION_PROTOCOL.md)
-- [Unassigned team tasks](TEAM_AND_TASKS.md)
+- [Proposed workstreams and unassigned team tasks](TEAM_AND_TASKS.md)
 - [Current evidence status](PROJECT_STATUS.md)
 - [Decision register](DECISION_LOG.md)

@@ -15,7 +15,7 @@ The project proceeds from evidence to implementation: verify data/reference feas
 
 Do not begin with three city implementations. The current workspace is documentation-only. Every software component in [DOC03_MODULE_BREAKDOWN.md](DOC03_MODULE_BREAKDOWN.md) remains proposed; no phase is reported as technically completed merely because it is specified.
 
-**Ownership:** parent tracks A-D and their subtracks are assigned to Yash Mishra, Sohan, Saksham, and Shivani respectively. The task catalogue and responsibility boundaries are in [TEAM_AND_TASKS.md](TEAM_AND_TASKS.md); do not infer assignments beyond that table.
+**Ownership:** Yash Mishra, Sohan, Saksham, and Shivani are the confirmed team members. Individual responsibilities, workstream assignments, module owners, task owners, and reviewers remain **TBD**. The proposed workstreams, task descriptions, and dependencies are in [TEAM_AND_TASKS.md](TEAM_AND_TASKS.md); do not infer assignments.
 
 ## 2. Project workflow and dependencies
 
@@ -35,6 +35,19 @@ flowchart LR
 
 P1 must provide evidence before a pilot is frozen. P2 yields the comparator. P3 profiles actual stage costs and freezes the gate and efficiency definition before P4. P6 is not automatic: passing a single-city optimization gate allows an expansion decision but does not guarantee completion of other cities.
 
+### Milestone dependency and deliverable matrix
+
+| Milestone | Required predecessor(s) | Required evidence / deliverable | Decision or exit condition |
+|---|---|---|---|
+| P0 — Project/environment setup | None | Documentation and evidence conventions; known hardware inventory when available; source register | Begin feasibility research without treating proposals as implementation |
+| P1 — Data/reference feasibility | P0 | DLV-01 verified candidate inventory; evidence-based pilot recommendation and proposed fixed AOI/period | Freeze one pilot only if evidence supports it; otherwise revise candidate scope |
+| P2 — Conventional baseline | P1 | DLV-02 frozen pilot configuration; DLV-03 baseline run and LOS outputs | Baseline is reproducible and feasibility is assessed; if infeasible, narrow scope and investigate D1 |
+| P3 — Profiling/pre-experiment gate | P2 | DLV-04 stage profile; DLV-05 frozen quality gate and efficiency definition | No optimization starts until cost and quality decision rules are documented |
+| P4 — Controlled optimization | P3 | DLV-06 controlled experiment manifests, outputs, metrics, and failure records | Test only profiling-motivated parameter(s) against the frozen baseline |
+| P5 — Evaluation/post-pilot decision | P4 (and frozen P3 protocol) | DLV-07 evaluation; DLV-08 evidence-linked decision | Continue D3 only if baseline is feasible and at least one optimization reduces cost while satisfying the predefined quality gate; consider D2 only if phase linking is a measured significant bottleneck |
+| P6 — Conditional expansion | P5 with D3 continuation and explicit expansion approval | DLV-09 separate feasibility/transfer assessment for each added city | Each additional city remains conditional; stop if data, reference, or compute feasibility fails |
+| P7 — Final validation/presentation | Relevant included milestones; P6 only if expansion is included | DLV-10 traceable report/reproducibility package | Report completed and uncompleted scope accurately; no city is implied complete unless evidenced |
+
 ## 3. Phase plan
 
 ### Phase 0 — Project and environment setup
@@ -45,11 +58,11 @@ P1 must provide evidence before a pilot is frozen. P2 yields the comparator. P3 
 | Rationale | Avoid beginning costly processing before scope, raw-data handling, and evidence conventions are clear. |
 | Prerequisites | Challenge context and candidate team identified. |
 | Activities | Maintain the canonical documents; verify workspace structure; propose a simple raw/intermediate/output separation; identify CPU/RAM/storage of available student hardware without assuming a dedicated GPU; decide a lightweight schedule when the team is ready. |
-| Expected outputs | Versioned docs, assigned task catalogue, known hardware inventory, setup proposal, source register. |
+| Expected outputs | Versioned docs, task catalogue with unassigned owners, known hardware inventory, setup proposal, source register. |
 | Required modules | M00 proposed; documentation only at this stage. |
 | Testing | Markdown links and Mermaid validation; no code tests exist yet. |
 | Completion criteria | All 12 docs are present, internally consistent, and label proposed vs confirmed status; no secret or dataset is in the workspace. |
-| Risks | Documentation may be mistaken for implementation; assigned track owners may have limited capacity. |
+| Risks | Documentation may be mistaken for implementation; team availability and individual capacity are TBD. |
 | Exit condition | Team has the docs and can begin P1 without inventing scope. |
 
 ### Phase 1 — Data feasibility and research
@@ -208,4 +221,4 @@ No numeric risk score is assigned because likelihood has not been assessed from 
 
 ## 8. Schedule and team capacity
 
-No submission deadline or calendar schedule is known. The assigned track owners may convert phases into weekly work after estimating capacity. Until then, use dependency order and evidence-based exits rather than invented dates. See [TEAM_AND_TASKS.md](TEAM_AND_TASKS.md) for the assigned task catalogue and a proposed lightweight progress format.
+No submission deadline or calendar schedule is known. The team may convert phases into weekly work after estimating capacity and explicitly assigning responsibilities. Until then, use dependency order and evidence-based exits rather than invented dates. See [TEAM_AND_TASKS.md](TEAM_AND_TASKS.md) for the unassigned task catalogue and proposed lightweight progress format.

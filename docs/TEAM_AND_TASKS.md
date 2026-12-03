@@ -4,9 +4,9 @@
 |---|---|
 | Document ID | DD-TEAM |
 | Project | Dhara-Drishti |
-| Version | 1.2 |
+| Version | 1.3 |
 | Status | Draft / Proposed |
-| Purpose | Define person-owned parent tracks, subtracks, deliverables, and dependencies for the four-member team |
+| Purpose | Define proposed workstreams, task deliverables, and dependencies without assigning members |
 | Last updated | 2026-12-04 |
 
 ## 1. Team overview
@@ -18,115 +18,112 @@ The confirmed team members are:
 - Saksham
 - Shivani
 
-Each confirmed team member has one assigned parent track and two named subtracks below. Task-level ownership is listed in the work breakdown. Reviewers and ownership of work not listed here remain `TBD`.
+The confirmed team members are known, but individual responsibilities are not assigned. Every person's responsibility fields, workstream owner, task owner, module owner, and reviewer remain `TBD`.
 
 ## 2. Collaboration principles
 
 1. Keep science and implementation claims evidence-based.
 2. Make task outputs and dependencies explicit before work begins.
-3. Use the named track owner as the accountable lead for that track; task owners are shown in the work breakdown.
+3. Assign an owner and reviewer only after an explicit team decision; until then their fields remain `TBD`.
 4. Separate authoring, review, and project approval where practical.
 5. Escalate blocking scope decisions through the decision log rather than silently selecting a city, tool, or threshold.
 6. Preserve CPU-first constraints and avoid unnecessary infrastructure.
 7. Keep failed runs and negative outcomes visible.
 8. Link work to the requirements, architecture component, module, and phase it supports.
 
-## 3. Project tracks
+## 3. Proposed workstreams (unassigned)
 
-| Parent track | Assigned member | Subtrack | Scope and deliverables |
-|---|---|---|---|
-| **A** | **Yash Mishra** | **A1 — Data and reference feasibility** | Inventory candidate products and access conditions; investigate independent-reference availability, comparability, and limitations. Outputs: source/query log and reference assessment. |
-| **A** | **Yash Mishra** | **A2 — Pilot selection and geography** | Compare Delhi NCR, Kolkata, and Ahmedabad; recommend and freeze one pilot city, fixed AOI, period, geometry, and input inventory from verified evidence. Assess another city only after the post-pilot gate. |
-| **B** | **Sohan** | **B1 — Workflow and input readiness** | Compare and select the conventional processor after a feasibility test; validate selected observations, metadata, licensing, access, and auxiliary inputs. |
-| **B** | **Sohan** | **B2 — Baseline and LOS products** | Execute the CPU-first conventional baseline; produce the georeferenced LOS output, masks, supported quality/uncertainty artifacts, provenance, and run record. |
-| **C** | **Saksham** | **C1 — Profiling and cost definition** | Instrument baseline stages and resource conditions; define the computational-efficiency boundary and cost metrics; identify measured bottlenecks. |
-| **C** | **Saksham** | **C2 — Controlled optimization** | Propose one or two profile-justified parameters and run controlled experiments only after the quality gate is frozen. Pair every saving with output-quality, coverage, and uncertainty changes. |
-| **D** | **Shivani** | **D1 — Quality gate and protocol** | Define and document the pre-experiment quality gate, efficiency reporting requirements, reference-comparability rules, and evaluation protocol. |
-| **D** | **Shivani** | **D2 — Evaluation and decision** | Evaluate baseline agreement, independent references where suitable, coverage, uncertainty/reliability, and cost; record the D3/D1/D2 and expansion decision; package findings. |
+| Workstream ID | Proposed area | Scope | Example outputs | Owner |
+|---|---|---|---|---|
+| WS-01 | Research and data feasibility | Mission/data catalogue checks, city evidence, independent references, access/licensing | Query log, acquisition inventory, reference comparability table | **TBD** |
+| WS-02 | Baseline processing | One frozen city/AOI/period, conventional chain, LOS outputs and provenance | Baseline run manifest and map products | **TBD** |
+| WS-03 | Profiling and experiments | Stage measurement, bottleneck analysis, controlled parameter tests | Profile, experiment records, failure/deviation log | **TBD** |
+| WS-04 | Evaluation and validation | Gate, baseline agreement, independent validation, coverage, uncertainty/reliability, cost | Evaluation tables and post-pilot decision evidence | **TBD** |
+| WS-05 | Integration and documentation | Module contracts, packaging, maps/report, project docs, reproducibility checks | Cross-linked docs, report, reproducibility package | **TBD** |
 
-The assigned execution sequence is **A1 → A2 → B1 → B2 → C1 → D1 → C2 → D2**. T-00 is shared by all four members. In this document, `D1` as a team subtrack means Shivani's quality-gate work; project option D1 means reuse/audit of existing processed products. Context distinguishes the two. The assignment is based on the user's requested track structure; task and dependency tables below define its concrete scope. Use exact subtrack IDs in progress updates.
+These are functional workstreams, not member assignments. The pilot dependency order is data/reference feasibility → conventional baseline → profiling and pre-experiment gate → controlled experiments → evaluation and decision. T-00 is shared coordination. No workstream-to-person mapping or individual execution sequence is approved.
 
 ## 4. Responsibility matrix
 
-| Member | Assigned parent track | Assigned subtracks | Status |
+| Member | Primary responsibility | Secondary responsibility | Status |
 |---|---|---|---|
-| Yash Mishra | A | A1, A2 | Assigned |
-| Sohan | B | B1, B2 | Assigned |
-| Saksham | C | C1, C2 | Assigned |
-| Shivani | D | D1, D2 | Assigned |
+| Yash Mishra | **TBD** | **TBD** | Unassigned |
+| Sohan | **TBD** | **TBD** | Unassigned |
+| Saksham | **TBD** | **TBD** | Unassigned |
+| Shivani | **TBD** | **TBD** | Unassigned |
 
-Track assignment does not imply any unverified skill profile, availability, account access, hardware possession, or project approval authority.
+No ownership, skill profile, availability, account access, hardware possession, or approval authority is inferred from the member names.
 
 ## 5. Module ownership framework
 
 The proposed modules are specified in [DOC03_MODULE_BREAKDOWN.md](DOC03_MODULE_BREAKDOWN.md). Their current ownership state is:
 
-| Module | Functional boundary | Assigned owner | Reviewer |
+| Module | Functional boundary | Owner | Reviewer |
 |---|---|---|---|
-| M00 | Configuration, provenance, logging, common utilities | Yash Mishra (A2) | TBD |
-| M01 | Data-source adapters, acquisition metadata, ingestion | Yash Mishra (A1) | TBD |
-| M02 | Input validation and preprocessing orchestration | Sohan (B1) | TBD |
-| M03 | Interferometric processing | Sohan (B2) | TBD |
-| M04 | Time series, corrections, LOS deformation, map generation | Sohan (B2) | TBD |
-| M05 | Stage profiling and experiment management | Saksham (C1/C2) | TBD |
-| M06 | Evaluation and independent validation | Shivani (D1/D2) | TBD |
-| M07 | Product packaging and reporting | Shivani (D2) | TBD |
+| M00 | Configuration, provenance, logging, common utilities | TBD | TBD |
+| M01 | Data-source adapters, acquisition metadata, ingestion | TBD | TBD |
+| M02 | Input validation and preprocessing orchestration | TBD | TBD |
+| M03 | Interferometric processing | TBD | TBD |
+| M04 | Time series, corrections, LOS deformation, map generation | TBD | TBD |
+| M05 | Stage profiling and experiment management | TBD | TBD |
+| M06 | Evaluation and independent validation | TBD | TBD |
+| M07 | Product packaging and reporting | TBD | TBD |
 
-Reviewers and shared-interface approval remain TBD. Module owners should coordinate changes affecting shared contracts with the other track owners.
+All module owners and reviewers are TBD. Until assigned, changes affecting shared contracts require team review.
 
 ## 6. Work breakdown structure and task dependencies
 
-Statuses below describe the project work, not the documentation sections. `OPEN` means no implementation/evidence is recorded. Each task is owned by the member assigned to its subtrack; T-00 is shared.
+Statuses below describe the project work, not the documentation sections. `OPEN` means no implementation/evidence is recorded. Task owners and reviewers remain `TBD`; task rows map to proposed workstreams and prerequisites only.
 
-| Task ID | Subtrack | Assigned member | Description | Depends on | Expected output | Status |
-|---|---|---|---|---|---|---|
-| T-00 | Shared | All four members | Agree shared workspace conventions and progress record | None | Recorded collaboration convention | OPEN |
-| T-01 | A1 | Yash Mishra | Inventory candidate satellite missions, products, official catalogues, and access conditions | T-00 | Source/query log and candidate product table | OPEN |
-| T-02 | A1 | Yash Mishra | Investigate candidate reference data and assess period/geometry/spatial comparability | T-00 | Reference-source and limitation table | OPEN |
-| T-03 | A2 | Yash Mishra | Compare Delhi NCR, Kolkata, and Ahmedabad using verified evidence, not arbitrary scores | T-01, T-02 | City feasibility comparison and recommendation | OPEN |
-| T-04 | A2 | Yash Mishra | Freeze one pilot city, fixed AOI, observation period, geometry, and input inventory | T-03 | Versioned study configuration | OPEN |
-| T-05 | B1 | Sohan | Select and document a conventional processor/workflow after a small feasibility test | T-01, T-04 | Tool decision with versions, rationale, and reproducible settings | OPEN |
-| T-06 | B1 | Sohan | Validate selected observations, metadata, access, licensing, and auxiliary products | T-04, T-05 | Validated input manifest with exclusions/reasons | OPEN |
-| T-07 | B2 | Sohan | Establish and execute the conventional baseline on CPU-first hardware | T-05, T-06 | Baseline run record and failure/status evidence | OPEN |
-| T-08 | B2 | Sohan | Produce baseline LOS map and supported masks/quality/uncertainty artifacts | T-07 | Georeferenced LOS product and metadata | OPEN |
-| T-09 | C1 | Saksham | Instrument each actual processing stage and capture hardware/resource conditions | T-07 | Per-stage metrics and measurement method | OPEN |
-| T-10 | C1 | Saksham | Define computational-efficiency boundary and cost metrics | T-09 | Written efficiency definition | OPEN |
-| T-11 | D1 | Shivani | Define and freeze the quality gate before optimization experiments | T-08, T-02, T-09, T-10 | Versioned evaluation protocol and approval record | OPEN |
-| T-12 | C2 | Saksham | Identify measured bottlenecks and propose one or two relevant optimization parameters | T-09, T-11 | Profiling-based experiment proposal | OPEN |
-| T-13 | C2 | Saksham | Run controlled experiments against the frozen baseline | T-11, T-12 | Experiment configurations, outputs, stage metrics, failures | OPEN |
-| T-14 | D2 | Shivani | Evaluate baseline agreement, independent references where suitable, coverage, uncertainty, and cost | T-08, T-11, T-13 | Reproducible evaluation tables and limitations | OPEN |
-| T-15 | D2 | Shivani | Apply the D3/D1/D2 and expansion gates; record a decision | T-14 | Decision-log update tied to evidence | OPEN |
-| T-16 | A2 | Yash Mishra | Assess a second city only if the post-pilot gate approves expansion | T-15 | Separate feasibility and transferability record | CONDITIONAL |
-| T-17 | D2 | Shivani | Package final maps/report/reproducibility artifacts with licensing checks | T-14, T-15 | Final evidence package; no raw data unless authorized | OPEN |
+| Task ID | Workstream | Description | Depends on | Expected output | Owner | Reviewer | Status |
+|---|---|---|---|---|---|---|---|
+| T-00 | Shared | Agree shared workspace conventions and progress record | None | Recorded collaboration convention | TBD | TBD | OPEN |
+| T-01 | WS-01 | Inventory candidate satellite missions, products, official catalogues, and access conditions | T-00 | Source/query log and candidate product table | TBD | TBD | OPEN |
+| T-02 | WS-01 | Investigate candidate reference data and assess period/geometry/spatial comparability | T-00 | Reference-source and limitation table | TBD | TBD | OPEN |
+| T-03 | WS-01 | Compare Delhi NCR, Kolkata, and Ahmedabad using verified evidence, not arbitrary scores | T-01, T-02 | City feasibility comparison and recommendation | TBD | TBD | OPEN |
+| T-04 | WS-01 | Freeze one pilot city, fixed AOI, observation period, geometry, and input inventory | T-03 | Versioned study configuration | TBD | TBD | OPEN |
+| T-05 | WS-02 | Select and document a conventional processor/workflow after a small feasibility test | T-01, T-04 | Tool decision with versions, rationale, and reproducible settings | TBD | TBD | OPEN |
+| T-06 | WS-02 | Validate selected observations, metadata, access, licensing, and auxiliary products | T-04, T-05 | Validated input manifest with exclusions/reasons | TBD | TBD | OPEN |
+| T-07 | WS-02 | Establish and execute the conventional baseline on CPU-first hardware | T-05, T-06 | Baseline run record and failure/status evidence | TBD | TBD | OPEN |
+| T-08 | WS-02 | Produce baseline LOS map and supported masks/quality/uncertainty artifacts | T-07 | Georeferenced LOS product and metadata | TBD | TBD | OPEN |
+| T-09 | WS-03 | Instrument each actual processing stage and capture hardware/resource conditions | T-07 | Per-stage metrics and measurement method | TBD | TBD | OPEN |
+| T-10 | WS-03 | Define computational-efficiency boundary and cost metrics | T-09 | Written efficiency definition | TBD | TBD | OPEN |
+| T-11 | WS-04 | Define and freeze the quality gate before optimization experiments | T-08, T-02, T-09, T-10 | Versioned evaluation protocol and approval record | TBD | TBD | OPEN |
+| T-12 | WS-03 | Identify measured bottlenecks and propose one or two relevant optimization parameters | T-09, T-11 | Profiling-based experiment proposal | TBD | TBD | OPEN |
+| T-13 | WS-03 | Run controlled experiments against the frozen baseline | T-11, T-12 | Experiment configurations, outputs, stage metrics, failures | TBD | TBD | OPEN |
+| T-14 | WS-04 | Evaluate baseline agreement, independent references where suitable, coverage, uncertainty, and cost | T-08, T-11, T-13 | Reproducible evaluation tables and limitations | TBD | TBD | OPEN |
+| T-15 | WS-04 | Apply the D3/D1/D2 and expansion gates; record a decision | T-14 | Decision-log update tied to evidence | TBD | TBD | OPEN |
+| T-16 | WS-01 | Assess a second city only if the post-pilot gate approves expansion | T-15 | Separate feasibility and transferability record | TBD | TBD | CONDITIONAL |
+| T-17 | WS-05 | Package final maps/report/reproducibility artifacts with licensing checks | T-14, T-15 | Final evidence package; no raw data unless authorized | TBD | TBD | OPEN |
 
 ### Dependency view
 
 ```mermaid
 flowchart LR
-    T00["T-00 Shared coordination"] --> T01["A1 / T-01 Mission/product inventory"]
-    T00 --> T02["A1 / T-02 Reference screening"]
-    T01 --> T03["A2 / T-03 City comparison"]
+    T00["T-00 Shared coordination"] --> T01["WS-01 / T-01 Mission/product inventory"]
+    T00 --> T02["WS-01 / T-02 Reference screening"]
+    T01 --> T03["WS-01 / T-03 City comparison"]
     T02 --> T03
-    T03 --> T04["A2 / T-04 Freeze pilot"]
-    T01 --> T05["B1 / T-05 Choose workflow"]
+    T03 --> T04["WS-01 / T-04 Freeze pilot"]
+    T01 --> T05["WS-02 / T-05 Choose workflow"]
     T04 --> T05
-    T05 --> T06["B1 / T-06 Validate inputs"]
-    T06 --> T07["B2 / T-07 Baseline"]
-    T07 --> T08["B2 / T-08 LOS outputs"]
-    T07 --> T09["C1 / T-09 Stage profiling"]
-    T09 --> T10["C1 / T-10 Efficiency definition"]
-    T08 --> T11["D1 / T-11 Freeze quality gate"]
+    T05 --> T06["WS-02 / T-06 Validate inputs"]
+    T06 --> T07["WS-02 / T-07 Baseline"]
+    T07 --> T08["WS-02 / T-08 LOS outputs"]
+    T07 --> T09["WS-03 / T-09 Stage profiling"]
+    T09 --> T10["WS-03 / T-10 Efficiency definition"]
+    T08 --> T11["WS-04 / T-11 Freeze quality gate"]
     T02 --> T11
     T10 --> T11
     T09 --> T11
-    T11 --> T12["C2 / T-12 Select experiment"]
-    T12 --> T13["C2 / T-13 Controlled runs"]
-    T13 --> T14["D2 / T-14 Evaluate"]
+    T11 --> T12["WS-03 / T-12 Select experiment"]
+    T12 --> T13["WS-03 / T-13 Controlled runs"]
+    T13 --> T14["WS-04 / T-14 Evaluate"]
     T08 --> T14
     T11 --> T14
-    T14 --> T15["D2 / T-15 Decision"]
-    T15 --> T16["A2 / T-16 Conditional city"]
-    T15 --> T17["D2 / T-17 Package results"]
+    T14 --> T15["WS-04 / T-15 Decision"]
+    T15 --> T16["WS-01 / T-16 Conditional city"]
+    T15 --> T17["WS-05 / T-17 Package results"]
 ```
 
 Dependencies indicate actual prerequisites: a city cannot be frozen before data/reference review; experiments cannot precede baseline profiling and the gate; expansion cannot precede the post-pilot decision.
@@ -135,7 +132,7 @@ Dependencies indicate actual prerequisites: a city cannot be frozen before data/
 
 No integration owner, reviewer pairing, branch protection, or Git workflow has been assigned. Proposed lightweight process:
 
-1. The assigned owner confirms capacity and scope; select a reviewer (currently TBD) and set the task status to `IN PROGRESS` before starting.
+1. Keep owner and reviewer as `TBD` until the team explicitly assigns them; set task status to `IN PROGRESS` only when work actually starts.
 2. Agree the input/output contract and files affected.
 3. Develop against small fixtures before requesting a large-data run.
 4. Submit a concise evidence package: changed files, commands/checks, outputs, failures, and status.
@@ -153,7 +150,7 @@ Meeting cadence is **TBD**. If the team chooses regular check-ins, a lightweight
 - Is a decision required, or should the item remain TBD?
 - Which status/decision documents need a factual update?
 
-Use the task IDs above in meeting notes or pull requests so progress maps back to the roadmap. Do not invent dates or mark tasks complete from verbal intent alone.
+Use workstream and task IDs above in meeting notes or pull requests so progress maps back to the roadmap. Do not invent dates or mark tasks complete from verbal intent alone.
 
 ## 9. Risk ownership and conflict resolution
 

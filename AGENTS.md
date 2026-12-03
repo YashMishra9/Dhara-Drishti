@@ -25,7 +25,7 @@ The official challenge context and project objectives are in [DOC01_PROJECT_DEFI
 - Separate baseline agreement from independent-reference agreement, valid coverage, uncertainty/reliability, and computational cost. A conventional baseline is not ground truth.
 - The expected development constraint is laptop-first and CPU-first, without a dedicated GPU requirement. Cloud computing is optional and must be justified by profiling.
 - NISAR is optional. Sentinel-1/InSAR is a candidate approach, not an official requirement.
-- Team tracks are assigned: Yash Mishra owns A (A1/A2), Sohan owns B (B1/B2), Saksham owns C (C1/C2), and Shivani owns D (D1/D2). Follow [TEAM_AND_TASKS.md](docs/TEAM_AND_TASKS.md) for task-level ownership and boundaries.
+- Confirmed team members are Yash Mishra, Sohan, Saksham, and Shivani. Individual responsibilities, workstream assignments, module owners, task owners, and reviewers are **TBD**. Follow [TEAM_AND_TASKS.md](docs/TEAM_AND_TASKS.md) for proposed workstreams, task descriptions, and dependencies; do not infer assignments.
 
 ## 3. Current implementation status
 
@@ -121,7 +121,7 @@ Each experiment must have a unique ID, frozen baseline reference, one or two cha
 ### Agents must leave unresolved or escalate for team decision
 
 - Pilot city, fixed area, observation period, dataset/product, processing software, numerical quality gate, computational-efficiency definition, optimization parameters, external compute budget, and independent validation source.
-- Team responsibilities: Yash Mishra=A, Sohan=B, Saksham=C, Shivani=D; subtracks A1/A2, B1/B2, C1/C2, and D1/D2 are assigned as detailed in [TEAM_AND_TASKS.md](docs/TEAM_AND_TASKS.md).
+- Team responsibilities: unassigned. Yash Mishra, Sohan, Saksham, and Shivani each have responsibilities marked **TBD**; workstream, module, task, and reviewer assignments also remain **TBD** as recorded in [TEAM_AND_TASKS.md](docs/TEAM_AND_TASKS.md).
 - Any change to D3 scope or to the conditional D1/D2 decision gate.
 - Any change that would turn an optional output or city into a mandatory deliverable.
 - Any conclusion that depends on unperformed experiments or inaccessible data.
