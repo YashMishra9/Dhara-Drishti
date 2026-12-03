@@ -13,6 +13,7 @@ The project is scoped around **EYICPS#50 — Land Subsidence Mapping**. The offi
 ## Quick navigation
 
 - [Project vision and objectives](#project-vision-and-objectives)
+- [Research question](#research-question)
 - [Pilot workflow](#proposed-solution-and-research-workflow)
 - [System architecture](#high-level-system-architecture)
 - [Technical principles and deliverables](#technical-principles)
@@ -48,6 +49,12 @@ The pilot objectives are to:
 7. Test one or two profiling-motivated parameters under controlled conditions.
 8. Report cost changes together with baseline agreement, independent-reference agreement where possible, valid coverage, uncertainty/reliability, limitations, and failures.
 9. Decide from pilot evidence whether conditional expansion is feasible.
+
+## Research question
+
+> For a verified, fixed-area urban pilot in India, can one or two controlled computational changes reduce the cost of a conventional LOS deformation-mapping workflow while satisfying an independently defined output-quality gate?
+
+This is a question for the proposed study, not a result. The quality gate and computational-efficiency definition must be established before optimization experiments; numerical thresholds remain **TO BE DEFINED BEFORE EXPERIMENTS**.
 
 ## Proposed solution and research workflow
 
@@ -184,8 +191,22 @@ The future software package layout is explicitly proposed in [DOC03_MODULE_BREAK
 
 The confirmed members are **Yash Mishra, Sohan, Saksham, and Shivani**. Individual responsibilities, workstream assignments, module owners, task owners, and reviewers are **TBD**; see [TEAM_AND_TASKS.md](docs/TEAM_AND_TASKS.md).
 
-## Current status and future scope
+## Current status
 
-The current deliverable is a documentation specification. No source pipeline, map application, city selection, input acquisition, baseline run, profile, optimization, or validation result is claimed as implemented. The first technical milestone remains the data-feasibility review followed by one-city baseline work. Cross-city transfer, optional vertical estimates, and NISAR analysis are future work only if evidence and resources support them.
+| Area | Status |
+|---|---|
+| Documentation | Twelve Markdown files are present; they describe a proposed project and do not imply implementation. |
+| Data and reference feasibility | Pending; no pilot city, AOI, period, or city-specific acquisition has been selected or verified. |
+| Software implementation | Not started; no source package or working pipeline is present. |
+| Experiments and validation | Not started; no baseline, optimization, or independent-validation results are recorded. |
+| Team responsibilities | Individual responsibilities, workstream/module/task owners, and reviewers remain **TBD**. |
 
-See [PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for the status dashboard and [DECISION_LOG.md](docs/DECISION_LOG.md) for unresolved choices.
+See [PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for the evidence-based status dashboard and [DECISION_LOG.md](docs/DECISION_LOG.md) for unresolved choices.
+
+## Next milestone
+
+The first practical milestone is data and reference feasibility. Check official catalogues for phase-preserving products over the candidate cities, assess potential independent references, and estimate CPU, memory, and storage needs. Use that evidence to select one pilot and then freeze its area and observation period—or revise the proposed scope if no candidate is feasible. Do not begin with all three cities.
+
+## Future scope
+
+Cross-city transfer, optional vertical estimates, and NISAR analysis remain conditional on pilot evidence, suitable observations and geometry, and available resources. They are not guaranteed deliverables.

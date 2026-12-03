@@ -22,12 +22,13 @@ Dhara-Drishti is a documentation-led research project for D3 — Budgeted Land S
 | Candidate cities | CONFIRMED as candidates | Delhi NCR, Kolkata, Ahmedabad; no city selected |
 | LOS-first output | CONFIRMED | Vertical estimate optional and conditional on suitable data/geometry |
 | CPU-first constraint | CONFIRMED | Baseline feasibility on available hardware remains TO VERIFY |
-| Documentation suite | DOCUMENTED | Twelve Markdown files define the proposed project; not evidence of technical implementation |
+| Documentation suite | PRESENT / REVIEWED | Twelve Markdown files describe the proposed project; no code or scientific results are implied |
+| Current phase | P0 — IN PROGRESS | Documentation/evidence conventions are recorded; hardware inventory and city-specific feasibility checks remain pending |
 | Software / dataset | OPEN | Candidates researched; no toolchain or city-specific acquisition selected |
 | Team responsibilities | UNASSIGNED | All individual responsibilities, workstream/module/task owners, and reviewers remain TBD; see [TEAM_AND_TASKS.md](TEAM_AND_TASKS.md) |
 | Experiments | NOT STARTED | No baseline, profile, optimization, or validation results recorded |
 
-**Current project phase:** P0 — project specification and data-feasibility planning. The document set is in place; the technical development environment, pilot selection, and processing work are not complete.
+**Current project phase:** P0 — project specification and feasibility planning. P1 data/reference feasibility is the first practical technical milestone. No pilot selection, data acquisition, baseline processing, or experiments are complete.
 
 ## 3. Confirmed decisions
 
@@ -43,19 +44,19 @@ Dhara-Drishti is a documentation-led research project for D3 — Budgeted Land S
 - NISAR is optional; Sentinel-1/InSAR is a candidate approach, not an official requirement.
 - Yash Mishra, Sohan, Saksham, and Shivani are confirmed members; individual responsibilities, workstream assignments, module owners, task owners, and reviewers remain **TBD**.
 
-## 4. Completed work
+## 4. Completed repository preparation
 
 | Item | Status | Evidence boundary |
 |---|---|---|
-| Twelve-file documentation specification | DOCUMENTED | Files exist in this workspace; the documents define proposed work, not working code |
-| Reference/source research snapshot | DOCUMENTED | [DATA_AND_RESEARCH.md](DATA_AND_RESEARCH.md) cites official mission/tool sources and published city studies; no catalogue query for a selected AOI is claimed |
+| Documentation set | PRESENT / REVIEWED | Twelve Markdown files are present; they specify proposed work, not working code |
+| Reference/source register | RECORDED | [DATA_AND_RESEARCH.md](DATA_AND_RESEARCH.md) lists official sources and city studies; no catalogue query for a selected AOI is claimed |
 | Module and phase plans | PROPOSED | Architecture and test plans are not implemented modules or executed tests |
 
 ## 5. In progress
 
-No technical implementation task is recorded as in progress. The next actionable project activity is candidate data/reference feasibility research; its owner remains TBD. All task statuses remain OPEN until work and evidence are recorded.
+P0 project specification and feasibility preparation is the current phase. No software implementation, city-specific data query, acquisition, baseline run, profile, optimization, or validation task is recorded as in progress. Individual task owners remain TBD.
 
-## 6. Pending work
+## 6. Planned work and pending verification
 
 | Work item | Status | Depends on |
 |---|---|---|
@@ -76,6 +77,8 @@ No technical implementation task is recorded as in progress. The next actionable
 
 No external blocker is recorded as confirmed. The following open decisions can block the next phase if unresolved:
 
+**Blocked work:** None is currently marked `BLOCKED`. Data access, reference availability, and CPU/storage feasibility are pending checks, not confirmed failures.
+
 | Issue | Type | Impact if unresolved | Current treatment |
 |---|---|---|---|
 | No city-specific acquisition inventory | Evidence gap | Cannot select a pilot or estimate data volume | Query official catalogues after AOI/period screening |
@@ -88,11 +91,11 @@ Risks are further detailed in [DOC04_IMPLEMENTATION_PLAN.md](DOC04_IMPLEMENTATIO
 
 ## 8. Next milestones
 
-1. Perform city-wise data and reference feasibility checks; owner TBD.
-2. Recommend and freeze one pilot configuration only if evidence supports it; owner TBD.
-3. Select a workflow, validate inputs, and establish the conventional baseline; owner TBD.
-4. Profile all stages and freeze evaluation definitions before optimization; owners TBD.
-5. Run controlled experiments, evaluate results, and record the post-pilot decision; owners TBD.
+1. **P1 — Planned:** perform city-wise data and reference feasibility checks; owner TBD.
+2. **P1 — Planned:** recommend and freeze one pilot configuration only if evidence supports it; owner TBD.
+3. **P2 — Planned:** select a workflow, validate inputs, and establish the conventional baseline; owner TBD.
+4. **P3 — Planned:** profile all stages and freeze evaluation definitions before optimization; owners TBD.
+5. **P4–P5 — Planned:** run controlled experiments, evaluate results, and record the post-pilot decision; owners TBD.
 
 No calendar deadline is recorded because none is confirmed.
 

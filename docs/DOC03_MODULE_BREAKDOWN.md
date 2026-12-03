@@ -82,6 +82,23 @@ The graph shows logical dependencies, not runtime orchestration. Data objects an
 
 All interfaces and error names below are illustrative. No API, file schema, class, function, or exception has been implemented.
 
+### Pilot classification, candidate tools, and current status
+
+The modules below are proposed logical boundaries for the D3 pilot, not a requirement to build eight separate packages. Tool names are candidates only; no implementation language, library, processor, or output format has been selected.
+
+| Module | Pilot role | Potential implementation tools / unresolved choice | Current status |
+|---|---|---|---|
+| M00 | Core configuration, provenance, and run records | Runtime and configuration/logging libraries are TBD; Python is only a language candidate | PROPOSED — no implementation |
+| M01 | Core candidate-product inventory and input references | Official provider catalogues/APIs or explicit local manifests; access client TBD | PROPOSED — no implementation |
+| M02 | Core metadata validation and preprocessing orchestration | Processor-specific operations may use candidate SNAP/S1TBX or ISCE3 components; exact chain and adapter TBD ([DATA_AND_RESEARCH.md](DATA_AND_RESEARCH.md)) | PROPOSED — no implementation |
+| M03 | Core conventional interferometric processing | SNAP/S1TBX or ISCE3 are candidates to test against the selected products; neither is selected ([DATA_AND_RESEARCH.md](DATA_AND_RESEARCH.md)) | PROPOSED — no implementation |
+| M04 | Core LOS time-series/deformation output | MintPy is a downstream candidate only if the upstream stack is compatible; method and processor TBD ([DATA_AND_RESEARCH.md](DATA_AND_RESEARCH.md)) | PROPOSED — no implementation |
+| M05 | Core stage profiling and controlled-run records | Timers and available OS resource counters; collection mechanism and tooling TBD | PROPOSED — no implementation |
+| M06 | Core multi-dimensional evaluation | Raster/statistical implementation libraries TBD; metric and gate rules are governed by [EVALUATION_PROTOCOL.md](EVALUATION_PROTOCOL.md) | PROPOSED — no implementation |
+| M07 | Core report and product packaging; interactive map is optional | Geospatial output format, report tooling, and any viewer TBD; no web application is required | PROPOSED — no implementation |
+
+Conditional capabilities remain bounded: audited existing-product reuse (D1) is investigated if baseline feasibility fails; sequential phase linking (D2) is considered within M03 only if profiling identifies it as a significant bottleneck; vertical estimation within M04 requires suitable observations and geometry; and additional-city configurations follow the post-pilot gate. These are not mandatory pilot modules or deliverables.
+
 ### M00 — Configuration, provenance, logging, and common utilities
 
 | Specification field | Proposed contract |

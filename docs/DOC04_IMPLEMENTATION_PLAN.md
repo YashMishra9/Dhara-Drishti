@@ -33,20 +33,20 @@ flowchart LR
     P6 --> P7
 ```
 
-P1 must provide evidence before a pilot is frozen. P2 yields the comparator. P3 profiles actual stage costs and freezes the gate and efficiency definition before P4. P6 is not automatic: passing a single-city optimization gate allows an expansion decision but does not guarantee completion of other cities.
+P1 is the first practical technical milestone and focuses on data/reference feasibility; P0 is project/environment setup. P1 must provide evidence before a pilot is frozen. P2 yields the comparator. P3 profiles actual stage costs and freezes the gate and efficiency definition before P4. P6 is not automatic: passing a single-city optimization gate allows an expansion decision but does not guarantee completion of other cities.
 
 ### Milestone dependency and deliverable matrix
 
-| Milestone | Required predecessor(s) | Required evidence / deliverable | Decision or exit condition |
-|---|---|---|---|
-| P0 — Project/environment setup | None | Documentation and evidence conventions; known hardware inventory when available; source register | Begin feasibility research without treating proposals as implementation |
-| P1 — Data/reference feasibility | P0 | DLV-01 verified candidate inventory; evidence-based pilot recommendation and proposed fixed AOI/period | Freeze one pilot only if evidence supports it; otherwise revise candidate scope |
-| P2 — Conventional baseline | P1 | DLV-02 frozen pilot configuration; DLV-03 baseline run and LOS outputs | Baseline is reproducible and feasibility is assessed; if infeasible, narrow scope and investigate D1 |
-| P3 — Profiling/pre-experiment gate | P2 | DLV-04 stage profile; DLV-05 frozen quality gate and efficiency definition | No optimization starts until cost and quality decision rules are documented |
-| P4 — Controlled optimization | P3 | DLV-06 controlled experiment manifests, outputs, metrics, and failure records | Test only profiling-motivated parameter(s) against the frozen baseline |
-| P5 — Evaluation/post-pilot decision | P4 (and frozen P3 protocol) | DLV-07 evaluation; DLV-08 evidence-linked decision | Continue D3 only if baseline is feasible and at least one optimization reduces cost while satisfying the predefined quality gate; consider D2 only if phase linking is a measured significant bottleneck |
-| P6 — Conditional expansion | P5 with D3 continuation and explicit expansion approval | DLV-09 separate feasibility/transfer assessment for each added city | Each additional city remains conditional; stop if data, reference, or compute feasibility fails |
-| P7 — Final validation/presentation | Relevant included milestones; P6 only if expansion is included | DLV-10 traceable report/reproducibility package | Report completed and uncompleted scope accurately; no city is implied complete unless evidenced |
+| Milestone | Status | Required predecessor(s) | Required evidence / deliverable | Decision or exit condition |
+|---|---|---|---|---|
+| P0 — Project/environment setup | IN PROGRESS | None | Documentation and evidence conventions; known hardware inventory when available; source register | Begin feasibility research without treating proposals as implementation |
+| P1 — Data/reference feasibility | PLANNED | P0 | DLV-01 verified candidate inventory; evidence-based pilot recommendation and proposed fixed AOI/period | Freeze one pilot only if evidence supports it; otherwise revise candidate scope |
+| P2 — Conventional baseline | PLANNED | P1 | DLV-02 frozen pilot configuration; DLV-03 baseline run and LOS outputs | Baseline is reproducible and feasibility is assessed; if infeasible, narrow scope and investigate D1 |
+| P3 — Profiling/pre-experiment gate | PLANNED | P2 | DLV-04 stage profile; DLV-05 frozen quality gate and efficiency definition | No optimization starts until cost and quality decision rules are documented |
+| P4 — Controlled optimization | PLANNED | P3 | DLV-06 controlled experiment manifests, outputs, metrics, and failure records | Test only profiling-motivated parameter(s) against the frozen baseline |
+| P5 — Evaluation/post-pilot decision | PLANNED | P4 (and frozen P3 protocol) | DLV-07 evaluation; DLV-08 evidence-linked decision | Continue D3 only if baseline is feasible and at least one optimization reduces cost while satisfying the predefined quality gate; consider D2 only if phase linking is a measured significant bottleneck |
+| P6 — Conditional expansion | PLANNED / CONDITIONAL | P5 with D3 continuation and explicit expansion approval | DLV-09 separate feasibility/transfer assessment for each added city | Each additional city remains conditional; stop if data, reference, or compute feasibility fails |
+| P7 — Final validation/presentation | PLANNED | Relevant included milestones; P6 only if expansion is included | DLV-10 traceable report/reproducibility package | Report completed and uncompleted scope accurately; no city is implied complete unless evidenced |
 
 ## 3. Phase plan
 
